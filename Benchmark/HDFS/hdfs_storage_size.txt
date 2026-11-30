@@ -1,0 +1,21 @@
+HDFS STORAGE SIZE ANALYSIS
+Sun Nov 29 13:50:12 WIB 2026
+
+DATASET: gtfs_clean
+CSV:
+9.5 M  9.5 M  /user/suryahanjaya/transjakarta/gtfs_clean/csv
+PARQUET:
+2.7 M  2.7 M  /user/suryahanjaya/transjakarta/gtfs_clean/parquet
+
+DATASET: 10x
+CSV:
+106.9 M  106.9 M  /user/suryahanjaya/transjakarta/10x/csv
+PARQUET:
+22.4 M  22.4 M  /user/suryahanjaya/transjakarta/10x/parquet
+
+DATASET: 100x
+CSV:
+1.1 G  1.1 G  /user/suryahanjaya/transjakarta/100x/csv
+PARQUET:
+144.0 M  144.0 M  /user/suryahanjaya/transjakarta/100x/parquet
+

@@ -1,0 +1,90 @@
+PS C:\Users\N7N0L\Documents\BIG DATA> wsl -d Ubuntu-24.04
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ hdfs dfs -ls /user/suryahanjaya/transjakarta
+Found 3 items
+drwxr-xr-x   - kipli        supergroup          0 2026-11-28 23:41 /user/suryahanjaya/transjakarta/100x
+drwxr-xr-x   - suryahanjaya supergroup          0 2026-11-28 23:10 /user/suryahanjaya/transjakarta/10x
+drwxr-xr-x   - suryahanjaya supergroup          0 2026-11-27 10:48 /user/suryahanjaya/transjakarta/gtfs_clean
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ BASE="/user/suryahanjaya/transjakarta"
+
+echo "=========================================="
+echo "HDFS STORAGE SIZE ANALYSIS"
+echo "=========================================="
+
+for DATASET in gtfs_clean 10x 100x
+do
+    echo ""
+    echo "DATASET: $DATASET"
+    echo "------------------------------------------"
+
+    echo "CSV:"
+    hdfs dfs -du -s -h "$BASE/$DATASET/csv"
+
+    echo "PARQUET:"
+    hdfs dfs -du -s -h "$BASE/$DATASET/parquet"
+done
+==========================================
+HDFS STORAGE SIZE ANALYSIS
+==========================================
+
+DATASET: gtfs_clean
+------------------------------------------
+CSV:
+9.5 M  9.5 M  /user/suryahanjaya/transjakarta/gtfs_clean/csv
+PARQUET:
+2.7 M  2.7 M  /user/suryahanjaya/transjakarta/gtfs_clean/parquet
+
+DATASET: 10x
+------------------------------------------
+CSV:
+106.9 M  106.9 M  /user/suryahanjaya/transjakarta/10x/csv
+PARQUET:
+22.4 M  22.4 M  /user/suryahanjaya/transjakarta/10x/parquet
+
+DATASET: 100x
+------------------------------------------
+CSV:
+1.1 G  1.1 G  /user/suryahanjaya/transjakarta/100x/csv
+PARQUET:
+144.0 M  144.0 M  /user/suryahanjaya/transjakarta/100x/parquet
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ mkdir -p /mnt/c/Users/N7N0L/Documents/BIG\ DATA/Benchmark/HDFS
+
+{
+    echo "HDFS STORAGE SIZE ANALYSIS"
+    date
+    echo ""
+
+    BASE="/user/suryahanjaya/transjakarta"
+
+    for DATASET in gtfs_clean 10x 100x
+    do
+        echo "DATASET: $DATASET"
+        echo "CSV:"
+        hdfs dfs -du -s -h "$BASE/$DATASET/csv"
+
+        echo "PARQUET:"
+        hdfs dfs -du -s -h "$BASE/$DATASET/parquet"
+        echo ""
+    done
+} | tee "/mnt/c/Users/N7N0L/Documents/BIG DATA/Benchmark/HDFS/hdfs_storage_size.txt"
+HDFS STORAGE SIZE ANALYSIS
+Sun Nov 29 13:50:12 WIB 2026
+
+DATASET: gtfs_clean
+CSV:
+9.5 M  9.5 M  /user/suryahanjaya/transjakarta/gtfs_clean/csv
+PARQUET:
+2.7 M  2.7 M  /user/suryahanjaya/transjakarta/gtfs_clean/parquet
+
+DATASET: 10x
+CSV:
+106.9 M  106.9 M  /user/suryahanjaya/transjakarta/10x/csv
+PARQUET:
+22.4 M  22.4 M  /user/suryahanjaya/transjakarta/10x/parquet
+
+DATASET: 100x
+CSV:
+1.1 G  1.1 G  /user/suryahanjaya/transjakarta/100x/csv
+PARQUET:
+144.0 M  144.0 M  /user/suryahanjaya/transjakarta/100x/parquet
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ 

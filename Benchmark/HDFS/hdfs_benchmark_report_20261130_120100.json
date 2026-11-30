@@ -1,0 +1,698 @@
+{
+    "timestamp": "20261130_120100",
+    "system": "HDFS with Apache Spark",
+    "comparison": "CSV vs Parquet",
+    "dataset_scales": [
+        "Clean",
+        "10x",
+        "100x"
+    ],
+    "table": "shapes",
+    "operations": [
+        "COUNT",
+        "FILTER",
+        "GROUP_BY"
+    ],
+    "warmup": 1,
+    "repetitions": 6,
+    "total_measurements": 54,
+    "expected_measurements": 54,
+    "dataset_paths": {
+        "Clean": {
+            "csv": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/shapes.csv",
+            "parquet": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/shapes"
+        },
+        "10x": {
+            "csv": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/shapes.csv",
+            "parquet": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes"
+        },
+        "100x": {
+            "csv": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/shapes.csv",
+            "parquet": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes"
+        }
+    },
+    "measurement_method": "Client-side Spark action execution time measured with time.perf_counter(). DataFrame loading is outside the measured interval; Spark actions trigger actual execution.",
+    "validation_method": "CSV and Parquet results are compared during warm-up and every measured run. Each measured result is also compared with the warm-up result.",
+    "validation_status": "ALL PASSED",
+    "raw_results": [
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 1,
+            "csv_seconds": 0.1732351,
+            "parquet_seconds": 0.1573574,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 2,
+            "csv_seconds": 0.1288903,
+            "parquet_seconds": 0.151338,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 3,
+            "csv_seconds": 0.1233038,
+            "parquet_seconds": 0.1334443,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 4,
+            "csv_seconds": 0.1134874,
+            "parquet_seconds": 0.1417217,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 5,
+            "csv_seconds": 0.1033488,
+            "parquet_seconds": 0.1348157,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "run": 6,
+            "csv_seconds": 0.0918182,
+            "parquet_seconds": 0.1302286,
+            "result_count": 244302,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 1,
+            "csv_seconds": 0.2118402,
+            "parquet_seconds": 0.2396759,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 2,
+            "csv_seconds": 0.1554312,
+            "parquet_seconds": 0.2257105,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 3,
+            "csv_seconds": 0.1722202,
+            "parquet_seconds": 0.2564096,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 4,
+            "csv_seconds": 0.1524598,
+            "parquet_seconds": 0.2156352,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 5,
+            "csv_seconds": 0.1494472,
+            "parquet_seconds": 0.2215374,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "run": 6,
+            "csv_seconds": 0.1629783,
+            "parquet_seconds": 0.1729514,
+            "result_count": 147599,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 1,
+            "csv_seconds": 0.353022,
+            "parquet_seconds": 0.2549753,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 2,
+            "csv_seconds": 0.2822417,
+            "parquet_seconds": 0.315855,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 3,
+            "csv_seconds": 0.2899336,
+            "parquet_seconds": 0.2538637,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 4,
+            "csv_seconds": 0.3645306,
+            "parquet_seconds": 0.2436864,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 5,
+            "csv_seconds": 0.3247186,
+            "parquet_seconds": 0.2541851,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "run": 6,
+            "csv_seconds": 0.3441218,
+            "parquet_seconds": 0.2589435,
+            "result_count": 694,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 1,
+            "csv_seconds": 0.2353544,
+            "parquet_seconds": 0.1471076,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 2,
+            "csv_seconds": 0.2330736,
+            "parquet_seconds": 0.1487753,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 3,
+            "csv_seconds": 0.243989,
+            "parquet_seconds": 0.1605485,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 4,
+            "csv_seconds": 0.2193167,
+            "parquet_seconds": 0.1502506,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 5,
+            "csv_seconds": 0.2284005,
+            "parquet_seconds": 0.1395541,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "run": 6,
+            "csv_seconds": 0.2024294,
+            "parquet_seconds": 0.1238968,
+            "result_count": 2443020,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 1,
+            "csv_seconds": 0.4713617,
+            "parquet_seconds": 0.2987797,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 2,
+            "csv_seconds": 0.4783043,
+            "parquet_seconds": 0.298111,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 3,
+            "csv_seconds": 0.4780221,
+            "parquet_seconds": 0.2675889,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 4,
+            "csv_seconds": 0.5075302,
+            "parquet_seconds": 0.3103138,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 5,
+            "csv_seconds": 0.4749992,
+            "parquet_seconds": 0.2856381,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "run": 6,
+            "csv_seconds": 0.4718505,
+            "parquet_seconds": 0.2557386,
+            "result_count": 1475990,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 1,
+            "csv_seconds": 1.4601308,
+            "parquet_seconds": 1.1030168,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 2,
+            "csv_seconds": 1.4888807,
+            "parquet_seconds": 1.0313297,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 3,
+            "csv_seconds": 1.3517498,
+            "parquet_seconds": 1.092922,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 4,
+            "csv_seconds": 1.46195,
+            "parquet_seconds": 1.0233529,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 5,
+            "csv_seconds": 1.4134826,
+            "parquet_seconds": 1.0941383,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "run": 6,
+            "csv_seconds": 1.5802878,
+            "parquet_seconds": 1.0237901,
+            "result_count": 6940,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 1,
+            "csv_seconds": 1.4411637,
+            "parquet_seconds": 0.134883,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 2,
+            "csv_seconds": 1.3511889,
+            "parquet_seconds": 0.125817,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 3,
+            "csv_seconds": 1.415452,
+            "parquet_seconds": 0.1362148,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 4,
+            "csv_seconds": 1.3391433,
+            "parquet_seconds": 0.1441179,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 5,
+            "csv_seconds": 1.3609733,
+            "parquet_seconds": 0.135991,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "run": 6,
+            "csv_seconds": 1.3461994,
+            "parquet_seconds": 0.1339421,
+            "result_count": 25407408,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 1,
+            "csv_seconds": 3.7622487,
+            "parquet_seconds": 0.3424209,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 2,
+            "csv_seconds": 3.9223448,
+            "parquet_seconds": 0.3317073,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 3,
+            "csv_seconds": 4.1224925,
+            "parquet_seconds": 0.3563055,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 4,
+            "csv_seconds": 4.1252184,
+            "parquet_seconds": 0.3855682,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 5,
+            "csv_seconds": 4.5853448,
+            "parquet_seconds": 0.3861117,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "run": 6,
+            "csv_seconds": 4.7916714,
+            "parquet_seconds": 0.3480128,
+            "result_count": 15350296,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 1,
+            "csv_seconds": 7.4895041,
+            "parquet_seconds": 2.6393447,
+            "result_count": 72176,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 2,
+            "csv_seconds": 12.0497702,
+            "parquet_seconds": 3.0883914,
+            "result_count": 72176,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 3,
+            "csv_seconds": 12.0464659,
+            "parquet_seconds": 2.661504,
+            "result_count": 72176,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 4,
+            "csv_seconds": 7.919891,
+            "parquet_seconds": 3.0413141,
+            "result_count": 72176,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 5,
+            "csv_seconds": 6.7053454,
+            "parquet_seconds": 1.6134341,
+            "result_count": 72176,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "run": 6,
+            "csv_seconds": 12.0727266,
+            "parquet_seconds": 1.6620985,
+            "result_count": 72176,
+            "validation": "PASS"
+        }
+    ],
+    "summary": [
+        {
+            "dataset": "Clean",
+            "query": "COUNT",
+            "repetitions": 6,
+            "result_count": 244302,
+            "csv_mean_seconds": 0.122347267,
+            "csv_median_seconds": 0.1183956,
+            "csv_min_seconds": 0.0918182,
+            "csv_max_seconds": 0.1732351,
+            "csv_stddev_seconds": 0.028301098,
+            "parquet_mean_seconds": 0.141484283,
+            "parquet_median_seconds": 0.1382687,
+            "parquet_min_seconds": 0.1302286,
+            "parquet_max_seconds": 0.1573574,
+            "parquet_stddev_seconds": 0.010815819,
+            "parquet_speedup": 0.864741,
+            "parquet_time_reduction_percent": -15.6416,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "FILTER",
+            "repetitions": 6,
+            "result_count": 147599,
+            "csv_mean_seconds": 0.16739615,
+            "csv_median_seconds": 0.15920475,
+            "csv_min_seconds": 0.1494472,
+            "csv_max_seconds": 0.2118402,
+            "csv_stddev_seconds": 0.023265777,
+            "parquet_mean_seconds": 0.221986667,
+            "parquet_median_seconds": 0.22362395,
+            "parquet_min_seconds": 0.1729514,
+            "parquet_max_seconds": 0.2564096,
+            "parquet_stddev_seconds": 0.028130818,
+            "parquet_speedup": 0.754082,
+            "parquet_time_reduction_percent": -32.6116,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "query": "GROUP_BY",
+            "repetitions": 6,
+            "result_count": 694,
+            "csv_mean_seconds": 0.32642805,
+            "csv_median_seconds": 0.3344202,
+            "csv_min_seconds": 0.2822417,
+            "csv_max_seconds": 0.3645306,
+            "csv_stddev_seconds": 0.033939098,
+            "parquet_mean_seconds": 0.263584833,
+            "parquet_median_seconds": 0.2545802,
+            "parquet_min_seconds": 0.2436864,
+            "parquet_max_seconds": 0.315855,
+            "parquet_stddev_seconds": 0.026102258,
+            "parquet_speedup": 1.238417,
+            "parquet_time_reduction_percent": 19.2518,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "COUNT",
+            "repetitions": 6,
+            "result_count": 2443020,
+            "csv_mean_seconds": 0.227093933,
+            "csv_median_seconds": 0.23073705,
+            "csv_min_seconds": 0.2024294,
+            "csv_max_seconds": 0.243989,
+            "csv_stddev_seconds": 0.014559991,
+            "parquet_mean_seconds": 0.14502215,
+            "parquet_median_seconds": 0.14794145,
+            "parquet_min_seconds": 0.1238968,
+            "parquet_max_seconds": 0.1605485,
+            "parquet_stddev_seconds": 0.012353295,
+            "parquet_speedup": 1.565926,
+            "parquet_time_reduction_percent": 36.14,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "FILTER",
+            "repetitions": 6,
+            "result_count": 1475990,
+            "csv_mean_seconds": 0.480344667,
+            "csv_median_seconds": 0.47651065,
+            "csv_min_seconds": 0.4713617,
+            "csv_max_seconds": 0.5075302,
+            "csv_stddev_seconds": 0.013638396,
+            "parquet_mean_seconds": 0.28602835,
+            "parquet_median_seconds": 0.29187455,
+            "parquet_min_seconds": 0.2557386,
+            "parquet_max_seconds": 0.3103138,
+            "parquet_stddev_seconds": 0.02076538,
+            "parquet_speedup": 1.67936,
+            "parquet_time_reduction_percent": 40.4535,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "query": "GROUP_BY",
+            "repetitions": 6,
+            "result_count": 6940,
+            "csv_mean_seconds": 1.459413617,
+            "csv_median_seconds": 1.4610404,
+            "csv_min_seconds": 1.3517498,
+            "csv_max_seconds": 1.5802878,
+            "csv_stddev_seconds": 0.076402854,
+            "parquet_mean_seconds": 1.061424967,
+            "parquet_median_seconds": 1.06212585,
+            "parquet_min_seconds": 1.0233529,
+            "parquet_max_seconds": 1.1030168,
+            "parquet_stddev_seconds": 0.038893949,
+            "parquet_speedup": 1.374957,
+            "parquet_time_reduction_percent": 27.2704,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "COUNT",
+            "repetitions": 6,
+            "result_count": 25407408,
+            "csv_mean_seconds": 1.375686767,
+            "csv_median_seconds": 1.3560811,
+            "csv_min_seconds": 1.3391433,
+            "csv_max_seconds": 1.4411637,
+            "csv_stddev_seconds": 0.042166489,
+            "parquet_mean_seconds": 0.135160967,
+            "parquet_median_seconds": 0.135437,
+            "parquet_min_seconds": 0.125817,
+            "parquet_max_seconds": 0.1441179,
+            "parquet_stddev_seconds": 0.005846346,
+            "parquet_speedup": 10.178136,
+            "parquet_time_reduction_percent": 90.175,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "FILTER",
+            "repetitions": 6,
+            "result_count": 15350296,
+            "csv_mean_seconds": 4.2182201,
+            "csv_median_seconds": 4.12385545,
+            "csv_min_seconds": 3.7622487,
+            "csv_max_seconds": 4.7916714,
+            "csv_stddev_seconds": 0.394180705,
+            "parquet_mean_seconds": 0.3583544,
+            "parquet_median_seconds": 0.35215915,
+            "parquet_min_seconds": 0.3317073,
+            "parquet_max_seconds": 0.3861117,
+            "parquet_stddev_seconds": 0.02274269,
+            "parquet_speedup": 11.771085,
+            "parquet_time_reduction_percent": 91.5046,
+            "validation": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "query": "GROUP_BY",
+            "repetitions": 6,
+            "result_count": 72176,
+            "csv_mean_seconds": 9.713950533,
+            "csv_median_seconds": 9.98317845,
+            "csv_min_seconds": 6.7053454,
+            "csv_max_seconds": 12.0727266,
+            "csv_stddev_seconds": 2.595342843,
+            "parquet_mean_seconds": 2.451014467,
+            "parquet_median_seconds": 2.65042435,
+            "parquet_min_seconds": 1.6134341,
+            "parquet_max_seconds": 3.0883914,
+            "parquet_stddev_seconds": 0.657024567,
+            "parquet_speedup": 3.963237,
+            "parquet_time_reduction_percent": 74.7681,
+            "validation": "PASS"
+        }
+    ]
+}

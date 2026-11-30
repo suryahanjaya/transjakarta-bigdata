@@ -1,0 +1,1648 @@
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -h localhost -p 5432 -d transjakarta -f ".\Database\PostgreSQL\ddl_postgresql.sql"
+Password for user postgres: 
+
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+RESET
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -h localhost -p 5432 -d transjakarta -c "SELECT schema_name FROM information_schema.schemata WHERE schema_name IN ('gtfs_clean', 'gtfs_10x', 'gtfs_100x') ORDER BY schema_name;"
+Password for user postgres: 
+
+ schema_name                                                                                                                   
+-------------
+ gtfs_100x
+ gtfs_10x
+ gtfs_clean
+(3 rows)
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -h localhost -p 5432 -d transjakarta -c "SELECT table_schema, COUNT(*) AS total_tables FROM information_schema.tables WHERE table_schema IN ('gtfs_clean', 'gtfs_10x', 'gtfs_100x') AND table_type = 'BASE TABLE' GROUP BY table_schema ORDER BY table_schema;"
+Password for user postgres: 
+
+ table_schema | total_tables                                                                                                   
+--------------+--------------
+ gtfs_100x    |           15
+ gtfs_10x     |           15
+ gtfs_clean   |           15
+(3 rows)
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -c "SELECT table_schema, table_name, column_name, data_type, ordinal_position FROM information_schema.columns WHERE table_schema IN ('gtfs_clean','gtfs_10x','gtfs_100x') ORDER BY table_schema, table_name, ordinal_position;"
+Password for user postgres: 
+
+ table_schema |        table_name         |      column_name       |    data_type     | ordinal_position                       
+--------------+---------------------------+------------------------+------------------+------------------
+ gtfs_100x    | agency                    | agency_id              | text             |                1
+ gtfs_100x    | agency                    | agency_name            | text             |                2
+ gtfs_100x    | agency                    | agency_url             | text             |                3
+ gtfs_100x    | agency                    | agency_timezone        | text             |                4
+ gtfs_100x    | agency                    | agency_lang            | text             |                5
+ gtfs_100x    | agency                    | agency_phone           | text             |                6
+ gtfs_100x    | agency                    | agency_email           | text             |                7
+ gtfs_100x    | agency                    | ticketing_deep_link_id | text             |                8
+ gtfs_100x    | calendar                  | service_id             | text             |                1
+ gtfs_100x    | calendar                  | monday                 | smallint         |                2
+ gtfs_100x    | calendar                  | tuesday                | smallint         |                3
+ gtfs_100x    | calendar                  | wednesday              | smallint         |                4
+ gtfs_100x    | calendar                  | thursday               | smallint         |                5
+ gtfs_100x    | calendar                  | friday                 | smallint         |                6
+ gtfs_100x    | calendar                  | saturday               | smallint         |                7
+ gtfs_100x    | calendar                  | sunday                 | smallint         |                8
+ gtfs_100x    | calendar                  | start_date             | date             |                9
+ gtfs_100x    | calendar                  | end_date               | date             |               10
+ gtfs_100x    | fare_attributes           | fare_id                | text             |                1
+ gtfs_100x    | fare_attributes           | price                  | numeric          |                2
+ gtfs_100x    | fare_attributes           | currency_type          | character        |                3
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -c "SELECT table_schema, table_name, COUNT(*) AS total_columns FROM information_schema.columns WHERE table_schema IN ('gtfs_clean','gtfs_10x','gtfs_100x') GROUP BY table_schema, table_name ORDER BY table_schema, table_name;" \
+psql: warning: extra command-line argument "\" ignored
+Password for user postgres: 
+
+ table_schema |        table_name         | total_columns 
+--------------+---------------------------+---------------
+ gtfs_100x    | agency                    |             8
+ gtfs_100x    | calendar                  |            10
+ gtfs_100x    | fare_attributes           |             7
+ gtfs_100x    | fare_rules                |             5
+ gtfs_100x    | frequencies               |             5
+ gtfs_100x    | routes                    |            11
+ gtfs_100x    | shapes_master             |             1
+ gtfs_100x    | shapes_points             |             5
+ gtfs_100x    | stop_times                |            13
+ gtfs_100x    | stops                     |            13
+ gtfs_100x    | ticketing_deep_links      |             4
+ gtfs_100x    | ticketing_identifiers     |             3
+ gtfs_100x    | ticketing_identifiers_raw |             4
+ gtfs_100x    | transfers                 |             4
+ gtfs_100x    | trips                     |            12
+ gtfs_10x     | agency                    |             8
+ gtfs_10x     | calendar                  |            10
+ gtfs_10x     | fare_attributes           |             7
+ gtfs_10x     | fare_rules                |             5
+ gtfs_10x     | frequencies               |             5
+ gtfs_10x     | routes                    |            11
+ gtfs_10x     | shapes_master             |             1
+ gtfs_10x     | shapes_points             |             5
+ gtfs_10x     | stop_times                |            13
+ gtfs_10x     | stops                     |            13
+ gtfs_10x     | ticketing_deep_links      |             4
+ gtfs_10x     | ticketing_identifiers     |             3
+ gtfs_10x     | ticketing_identifiers_raw |             4
+ gtfs_10x     | transfers                 |             4
+ gtfs_10x     | trips                     |            12
+ gtfs_clean   | agency                    |             8
+ gtfs_clean   | calendar                  |            10
+ gtfs_clean   | fare_attributes           |             7
+ gtfs_clean   | fare_rules                |             5
+ gtfs_clean   | frequencies               |             5
+ gtfs_clean   | routes                    |            11
+ gtfs_clean   | shapes_master             |             1
+ gtfs_clean   | shapes_points             |             5
+ gtfs_clean   | stop_times                |            13
+ gtfs_clean   | stops                     |            13
+ gtfs_clean   | ticketing_deep_links      |             4
+ gtfs_clean   | ticketing_identifiers     |             3
+ gtfs_clean   | ticketing_identifiers_raw |             4
+ gtfs_clean   | transfers                 |             4
+ gtfs_clean   | trips                     |            12
+(45 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> python -c "import psycopg2; print(psycopg2.__version__)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'psycopg2'
+PS C:\Users\N7N0L\Documents\BIG DATA> python -m pip install psycopg2-binary
+Collecting psycopg2-binary
+  Using cached psycopg2_binary-2.9.13-cp312-cp312-win_amd64.whl.metadata (5.1 kB)
+Using cached psycopg2_binary-2.9.13-cp312-cp312-win_amd64.whl (2.8 MB)
+Installing collected packages: psycopg2-binary
+Successfully installed psycopg2-binary-2.9.13
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\N7N0L\Documents\BIG DATA> python -c "import psycopg2; print('psycopg2:', psycopg2.__version__)"
+psycopg2: 2.9.13 (dt dec pq3 ext lo64)
+PS C:\Users\N7N0L\Documents\BIG DATA> python .\Database\PostgreSQL\load_csv.py
+Password for PostgreSQL user postgres: 
+
+=== Loading clean -> schema gtfs_clean ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\4_Clean\gtfs_clean\csv
+Loaded gtfs_clean.ticketing_deep_links: 1 rows
+Loaded gtfs_clean.agency: 1 rows
+Loaded gtfs_clean.calendar: 7 rows
+FAILED gtfs_clean. Transaction rolled back for this dataset.
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 419, in <module>
+    main()
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 411, in main
+    load_dataset(connection, key)
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 300, in load_dataset
+    copy_csv(cursor, schema, table, path, columns)
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 142, in copy_csv
+    cursor.copy_expert(copy_sql.as_string(cursor), handle)
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type smallint: "1.0"
+CONTEXT:  COPY fare_attributes, line 5, column transfers: "1.0"
+
+PS C:\Users\N7N0L\Documents\BIG DATA> python .\Database\PostgreSQL\load_csv.py
+Password for PostgreSQL user postgres: 
+
+=== Loading clean -> schema gtfs_clean ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\4_Clean\gtfs_clean\csv
+Loaded gtfs_clean.ticketing_deep_links: 0 rows
+Loaded gtfs_clean.agency: 0 rows
+Loaded gtfs_clean.calendar: 0 rows
+Loaded gtfs_clean.fare_attributes: 0 rows
+Loaded gtfs_clean.routes: 0 rows
+Loaded gtfs_clean.stops: 0 rows
+Loaded gtfs_clean.shapes_master: 694 rows
+Loaded gtfs_clean.shapes_points: 244,302 rows
+Loaded gtfs_clean.trips: 0 rows
+Loaded gtfs_clean.stop_times: 0 rows
+Loaded gtfs_clean.frequencies: 0 rows
+Loaded gtfs_clean.fare_rules: 0 rows
+Loaded gtfs_clean.transfers: 0 rows
+Loaded gtfs_clean.ticketing_identifiers_raw: 0 rows
+Loaded gtfs_clean.ticketing_identifiers: 0 rows
+COMMITTED gtfs_clean in 4.08 seconds
+Final row counts:
+  agency: 0
+  calendar: 0
+  fare_attributes: 0
+  fare_rules: 0
+  frequencies: 0
+  routes: 0
+  shapes_master: 694
+  shapes_points: 244,302
+  stop_times: 0
+  stops: 0
+  ticketing_deep_links: 0
+  ticketing_identifiers: 0
+  ticketing_identifiers_raw: 0
+  transfers: 0
+  trips: 0
+
+=== Loading 10x -> schema gtfs_10x ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\5_Expansion\10x\csv
+Loaded gtfs_10x.ticketing_deep_links: 0 rows
+Loaded gtfs_10x.agency: 0 rows
+Loaded gtfs_10x.calendar: 0 rows
+Loaded gtfs_10x.fare_attributes: 0 rows
+Loaded gtfs_10x.routes: 0 rows
+Loaded gtfs_10x.stops: 0 rows
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 464, in <module>
+    main()
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 456, in main
+    load_dataset(connection, key)
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 354, in load_dataset
+    shape_counts = load_shapes(cursor, schema, directory)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\N7N0L\Documents\BIG DATA\Database\PostgreSQL\load_csv.py", line 263, in load_shapes
+    cursor.execute(
+  File "D:\Development\Languages\Python\Lib\encodings\utf_8.py", line 15, in decode
+    def decode(input, errors='strict'):
+    
+KeyboardInterrupt
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-ChildItem ".\Data\5_Expansion\10x\csv\*.csv" |
+>> Select-Object Name, Length |
+>> Format-Table -AutoSize
+
+Name                        Length
+----                        ------
+agency.csv                     229
+calendar.csv                   335
+fare_attributes.csv            274
+fare_rules.csv                2660
+frequencies.csv             293552
+routes.csv                   20106
+shapes.csv                92050972
+stops.csv                   541809
+stop_times.csv            18513944
+ticketing_deep_links.csv       166
+ticketing_identifiers.csv    20461
+transfers.csv                  325
+trips.csv                   666881
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-Content ".\Data\5_Expansion\10x\csv\agency.csv" -TotalCount 5
+agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone,agency_email,ticketing_deep_link_id
+Tije,PT Transportasi Jakarta,https://transjakarta.co.id/,Asia/Jakarta,id,1500102,naektije@transjakarta.co.id,tdl-tj
+PS C:\Users\N7N0L\Documents\BIG DATA> 
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-Content ".\Data\5_Expansion\10x\csv\calendar.csv" -TotalCount 5
+service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+HK,1,1,1,1,1,0,0,20040115,20271231
+HL,0,0,0,0,0,1,1,20040115,20271231
+HM,0,0,0,0,0,0,1,20040115,20271231
+HR,1,1,1,1,1,1,0,20040115,20271231
+PS C:\Users\N7N0L\Documents\BIG DATA> 
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-Content ".\Data\5_Expansion\10x\csv\shapes.csv" -TotalCount 5
+shape_id,shape_pt_sequence,shape_pt_lat,shape_pt_lon,shape_dist_traveled
+xb7s,0,-6.29475,106.84078,
+xb7s,1,-6.29366,106.84118,
+xb7s,2,-6.29208,106.84181,
+xb7s,3,-6.29066,106.84238,
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -c "SELECT schemaname, COUNT(*) AS populated_tables FROM (SELECT schemaname, tablename FROM pg_tables WHERE schemaname IN ('gtfs_clean','gtfs_10x','gtfs_100x')) t WHERE EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = t.schemaname AND table_name = t.tablename) GROUP BY schemaname;"
+Password for user postgres: 
+
+ schemaname | populated_tables                                                                                                 
+------------+------------------
+ gtfs_100x  |               15
+ gtfs_10x   |               15
+ gtfs_clean |               15
+(3 rows)
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -c "SELECT 'gtfs_clean' AS schema, 'agency' AS table_name, COUNT(*) FROM gtfs_clean.agency UNION ALL SELECT 'gtfs_10x', 'agency', COUNT(*) FROM gtfs_10x.agency UNION ALL SELECT 'gtfs_100x', 'agency', COUNT(*) FROM gtfs_100x.agency UNION ALL SELECT 'gtfs_clean', 'calendar', COUNT(*) FROM gtfs_clean.calendar UNION ALL SELECT 'gtfs_10x', 'calendar', COUNT(*) FROM gtfs_10x.calendar UNION ALL SELECT 'gtfs_100x', 'calendar', COUNT(*) FROM gtfs_100x.calendar UNION ALL SELECT 'gtfs_clean', 'shapes_points', COUNT(*) FROM gtfs_clean.shapes_points UNION ALL SELECT 'gtfs_10x', 'shapes_points', COUNT(*) FROM gtfs_10x.shapes_points UNION ALL SELECT 'gtfs_100x', 'shapes_points', COUNT(*) FROM gtfs_100x.shapes_points;"
+Password for user postgres: 
+
+   schema   |  table_name   | count  
+------------+---------------+--------
+ gtfs_clean | agency        |      0
+ gtfs_10x   | agency        |      0
+ gtfs_100x  | agency        |      0
+ gtfs_clean | calendar      |      0
+ gtfs_10x   | calendar      |      0
+ gtfs_100x  | calendar      |      0
+ gtfs_clean | shapes_points | 244302
+ gtfs_10x   | shapes_points |      0
+ gtfs_100x  | shapes_points |      0
+(9 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> @'
+>> DO $$
+>> DECLARE s TEXT;
+>> BEGIN
+>>     FOREACH s IN ARRAY ARRAY['gtfs_clean','gtfs_10x','gtfs_100x'] LOOP
+>>         EXECUTE (
+>>             SELECT 'TRUNCATE TABLE ' ||
+>>                    string_agg(format('%I.%I', schemaname, tablename), ', ') ||
+>>                    ' CASCADE'
+>>             FROM pg_tables
+>>             WHERE schemaname = s
+>>         );
+>>     END LOOP;
+>> END $$;
+>> '@ | Set-Content ".\Database\PostgreSQL\reset_data.sql"
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -f ".\Database\PostgreSQL\reset_data.sql"
+Password for user postgres: 
+
+DO
+PS C:\Users\N7N0L\Documents\BIG DATA> python .\Database\PostgreSQL\load_csv.py
+Password for PostgreSQL user postgres: 
+
+=== Loading clean -> schema gtfs_clean ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\4_Clean\gtfs_clean\csv
+Loaded gtfs_clean.ticketing_deep_links: 1 rows
+Loaded gtfs_clean.agency: 1 rows
+Loaded gtfs_clean.calendar: 7 rows
+Loaded gtfs_clean.fare_attributes: 7 rows
+Loaded gtfs_clean.routes: 241 rows
+Loaded gtfs_clean.stops: 8,139 rows
+  Copying shapes.csv (7.3 MB) to PostgreSQL staging...
+  shapes.csv staging complete. Building shapes_master...
+  shapes_master complete (694 rows). Loading shape points...
+Loaded gtfs_clean.shapes_master: 694 rows
+Loaded gtfs_clean.shapes_points: 244,302 rows
+Loaded gtfs_clean.trips: 694 rows
+Loaded gtfs_clean.stop_times: 25,688 rows
+Loaded gtfs_clean.frequencies: 747 rows
+Loaded gtfs_clean.fare_rules: 237 rows
+Loaded gtfs_clean.transfers: 14 rows
+Loaded gtfs_clean.ticketing_identifiers_raw: 876 rows
+Loaded gtfs_clean.ticketing_identifiers: 876 rows
+COMMITTED gtfs_clean in 6.79 seconds
+Final row counts:
+  agency: 1
+  calendar: 7
+  fare_attributes: 7
+  fare_rules: 237
+  frequencies: 747
+  routes: 241
+  shapes_master: 694
+  shapes_points: 244,302
+  stop_times: 25,688
+  stops: 8,139
+  ticketing_deep_links: 1
+  ticketing_identifiers: 876
+  ticketing_identifiers_raw: 876
+  transfers: 14
+  trips: 694
+
+=== Loading 10x -> schema gtfs_10x ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\5_Expansion\10x\csv
+Loaded gtfs_10x.ticketing_deep_links: 1 rows
+Loaded gtfs_10x.agency: 1 rows
+Loaded gtfs_10x.calendar: 7 rows
+Loaded gtfs_10x.fare_attributes: 7 rows
+Loaded gtfs_10x.routes: 241 rows
+Loaded gtfs_10x.stops: 8,139 rows
+  Copying shapes.csv (87.8 MB) to PostgreSQL staging...
+  shapes.csv staging complete. Building shapes_master...
+  shapes_master complete (6,940 rows). Loading shape points...
+Loaded gtfs_10x.shapes_master: 6,940 rows
+Loaded gtfs_10x.shapes_points: 2,443,020 rows
+Loaded gtfs_10x.trips: 6,940 rows
+Loaded gtfs_10x.stop_times: 256,880 rows
+Loaded gtfs_10x.frequencies: 7,470 rows
+Loaded gtfs_10x.fare_rules: 237 rows
+Loaded gtfs_10x.transfers: 14 rows
+Loaded gtfs_10x.ticketing_identifiers_raw: 876 rows
+Loaded gtfs_10x.ticketing_identifiers: 876 rows
+COMMITTED gtfs_10x in 161.70 seconds
+Final row counts:
+  agency: 1
+  calendar: 7
+  fare_attributes: 7
+  fare_rules: 237
+  frequencies: 7,470
+  routes: 241
+  shapes_master: 6,940
+  shapes_points: 2,443,020
+  stop_times: 256,880
+  stops: 8,139
+  ticketing_deep_links: 1
+  ticketing_identifiers: 876
+  ticketing_identifiers_raw: 876
+  transfers: 14
+  trips: 6,940
+
+=== Loading 100x -> schema gtfs_100x ===
+Source: C:\Users\N7N0L\Documents\BIG DATA\Data\5_Expansion\100x\csv
+Loaded gtfs_100x.ticketing_deep_links: 1 rows
+Loaded gtfs_100x.agency: 1 rows
+Loaded gtfs_100x.calendar: 7 rows
+Loaded gtfs_100x.fare_attributes: 7 rows
+Loaded gtfs_100x.routes: 241 rows
+Loaded gtfs_100x.stops: 8,139 rows
+  Copying shapes.csv (949.0 MB) to PostgreSQL staging...
+  shapes.csv staging complete. Building shapes_master...
+  shapes_master complete (72,176 rows). Loading shape points...
+Loaded gtfs_100x.shapes_master: 72,176 rows
+Loaded gtfs_100x.shapes_points: 25,407,408 rows
+Loaded gtfs_100x.trips: 72,176 rows
+Loaded gtfs_100x.stop_times: 2,671,552 rows
+Loaded gtfs_100x.frequencies: 77,688 rows
+Loaded gtfs_100x.fare_rules: 237 rows
+Loaded gtfs_100x.transfers: 14 rows
+Loaded gtfs_100x.ticketing_identifiers_raw: 876 rows
+Loaded gtfs_100x.ticketing_identifiers: 876 rows
+COMMITTED gtfs_100x in 1868.60 seconds
+Final row counts:
+  agency: 1
+  calendar: 7
+  fare_attributes: 7
+  fare_rules: 237
+  frequencies: 77,688
+  routes: 241
+  shapes_master: 72,176
+  shapes_points: 25,407,408
+  stop_times: 2,671,552
+  stops: 8,139
+  ticketing_deep_links: 1
+  ticketing_identifiers: 876
+  ticketing_identifiers_raw: 876
+  transfers: 14
+  trips: 72,176
+
+All selected datasets loaded successfully.
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\validate_etl.sql"
+Password for user postgres: 
+
+ schemaname |        table_name         | estimated_rows 
+------------+---------------------------+----------------
+ gtfs_100x  | agency                    |              1
+ gtfs_100x  | calendar                  |              7
+ gtfs_100x  | fare_attributes           |              7
+ gtfs_100x  | fare_rules                |            237
+ gtfs_100x  | frequencies               |          77688
+ gtfs_100x  | routes                    |            241
+ gtfs_100x  | shapes_master             |          72176
+ gtfs_100x  | shapes_points             |       25407408
+ gtfs_100x  | stop_times                |        2671431
+ gtfs_100x  | stops                     |           8139
+ gtfs_100x  | ticketing_deep_links      |              1
+ gtfs_100x  | ticketing_identifiers     |            876
+ gtfs_100x  | ticketing_identifiers_raw |            876
+ gtfs_100x  | transfers                 |             14
+ gtfs_100x  | trips                     |          72176
+ gtfs_10x   | agency                    |              1
+ gtfs_10x   | calendar                  |              7
+ gtfs_10x   | fare_attributes           |              7
+ gtfs_10x   | fare_rules                |            237
+ gtfs_10x   | frequencies               |           7470
+ gtfs_10x   | routes                    |            241
+ gtfs_10x   | shapes_master             |           6940
+ gtfs_10x   | shapes_points             |        2443020
+ gtfs_10x   | stop_times                |         256880
+ gtfs_10x   | stops                     |           8139
+ gtfs_10x   | ticketing_deep_links      |              1
+ gtfs_10x   | ticketing_identifiers     |            876
+ gtfs_10x   | ticketing_identifiers_raw |            876
+ gtfs_10x   | transfers                 |             14
+ gtfs_10x   | trips                     |           6940
+ gtfs_clean | agency                    |              1
+ gtfs_clean | calendar                  |              7
+ gtfs_clean | fare_attributes           |              7
+ gtfs_clean | fare_rules                |            237
+ gtfs_clean | frequencies               |            747
+ gtfs_clean | routes                    |            241
+ gtfs_clean | shapes_master             |            694
+ gtfs_clean | shapes_points             |         244302
+ gtfs_clean | stop_times                |          25688
+ gtfs_clean | stops                     |           8139
+ gtfs_clean | ticketing_deep_links      |              1
+ gtfs_clean | ticketing_identifiers     |            876
+ gtfs_clean | ticketing_identifiers_raw |            876
+ gtfs_clean | transfers                 |             14
+ gtfs_clean | trips                     |            694
+(45 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -c "SELECT 'clean' AS dataset, COUNT(*) AS stop_times FROM gtfs_clean.stop_times UNION ALL SELECT '10x', COUNT(*) FROM gtfs_10x.stop_times UNION ALL SELECT '100x', COUNT(*) FROM gtfs_100x.stop_times;"
+Password for user postgres: 
+
+ dataset | stop_times 
+---------+------------
+ clean   |      25688
+ 10x     |     256880
+ 100x    |    2671552
+(3 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> @'
+>> SELECT
+>>     'gtfs_clean' AS schema,
+>>     'agency' AS table_name,
+>>     COUNT(*) AS total_rows
+>> FROM gtfs_clean.agency
+>> UNION ALL
+>> SELECT 'gtfs_10x', 'agency', COUNT(*) FROM gtfs_10x.agency
+>> UNION ALL
+>> SELECT 'gtfs_100x', 'agency', COUNT(*) FROM gtfs_100x.agency;
+>> '@ 
+SELECT
+    'gtfs_clean' AS schema,
+    'agency' AS table_name,
+    COUNT(*) AS total_rows
+FROM gtfs_clean.agency
+UNION ALL
+SELECT 'gtfs_10x', 'agency', COUNT(*) FROM gtfs_10x.agency
+UNION ALL
+SELECT 'gtfs_100x', 'agency', COUNT(*) FROM gtfs_100x.agency;
+PS C:\Users\N7N0L\Documents\BIG DATA> python .\Database\PostgreSQL\validate_all_tables.py
+Password PostgreSQL: postgres
+gtfs_clean.agency: 1 rows
+gtfs_clean.calendar: 7 rows
+gtfs_clean.fare_attributes: 7 rows
+gtfs_clean.fare_rules: 237 rows
+gtfs_clean.frequencies: 747 rows
+gtfs_clean.routes: 241 rows
+gtfs_clean.shapes_master: 694 rows
+gtfs_clean.shapes_points: 244,302 rows
+gtfs_clean.stop_times: 25,688 rows
+gtfs_clean.stops: 8,139 rows
+gtfs_clean.ticketing_deep_links: 1 rows
+gtfs_clean.ticketing_identifiers: 876 rows
+gtfs_clean.ticketing_identifiers_raw: 876 rows
+gtfs_clean.transfers: 14 rows
+gtfs_clean.trips: 694 rows
+gtfs_10x.agency: 1 rows
+gtfs_10x.calendar: 7 rows
+gtfs_10x.fare_attributes: 7 rows
+gtfs_10x.fare_rules: 237 rows
+gtfs_10x.frequencies: 7,470 rows
+gtfs_10x.routes: 241 rows
+gtfs_10x.shapes_master: 6,940 rows
+gtfs_10x.shapes_points: 2,443,020 rows
+gtfs_10x.stop_times: 256,880 rows
+gtfs_10x.stops: 8,139 rows
+gtfs_10x.ticketing_deep_links: 1 rows
+gtfs_10x.ticketing_identifiers: 876 rows
+gtfs_10x.ticketing_identifiers_raw: 876 rows
+gtfs_10x.transfers: 14 rows
+gtfs_10x.trips: 6,940 rows
+gtfs_100x.agency: 1 rows
+gtfs_100x.calendar: 7 rows
+gtfs_100x.fare_attributes: 7 rows
+gtfs_100x.fare_rules: 237 rows
+gtfs_100x.frequencies: 77,688 rows
+gtfs_100x.routes: 241 rows
+gtfs_100x.shapes_master: 72,176 rows
+gtfs_100x.shapes_points: 25,407,408 rows
+gtfs_100x.stop_times: 2,671,552 rows
+gtfs_100x.stops: 8,139 rows
+gtfs_100x.ticketing_deep_links: 1 rows
+gtfs_100x.ticketing_identifiers: 876 rows
+gtfs_100x.ticketing_identifiers_raw: 876 rows
+gtfs_100x.transfers: 14 rows
+gtfs_100x.trips: 72,176 rows
+
+Validation completed.
+Tables checked: 45
+Report: C:\Users\N7N0L\Documents\BIG DATA\Data\5_Expansion\results\postgresql_row_validation.csv
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\validate_constraints.sql"
+Password for user postgres: 
+
+psql: error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\validate_constraints.sql"
+Password for user postgres: 
+
+ schema_name |        table_name         | constraint_type | total_constraints 
+-------------+---------------------------+-----------------+-------------------
+ gtfs_100x   | agency                    | f               |                 1
+ gtfs_100x   | agency                    | p               |                 1
+ gtfs_100x   | calendar                  | c               |                 7
+ gtfs_100x   | calendar                  | p               |                 1
+ gtfs_100x   | fare_attributes           | f               |                 1
+ gtfs_100x   | fare_attributes           | p               |                 1
+ gtfs_100x   | fare_rules                | f               |                 2
+ gtfs_100x   | fare_rules                | p               |                 1
+ gtfs_100x   | frequencies               | f               |                 1
+ gtfs_100x   | frequencies               | p               |                 1
+ gtfs_100x   | routes                    | f               |                 2
+ gtfs_100x   | routes                    | p               |                 1
+ gtfs_100x   | shapes_master             | p               |                 1
+ gtfs_100x   | shapes_points             | f               |                 1
+ gtfs_100x   | shapes_points             | p               |                 1
+ gtfs_100x   | stop_times                | f               |                 2
+ gtfs_100x   | stop_times                | p               |                 1
+ gtfs_100x   | stops                     | c               |                 2
+ gtfs_100x   | stops                     | p               |                 1
+ gtfs_100x   | ticketing_deep_links      | p               |                 1
+ gtfs_100x   | ticketing_identifiers     | f               |                 2
+ gtfs_100x   | ticketing_identifiers     | p               |                 1
+ gtfs_100x   | ticketing_identifiers_raw | p               |                 1
+ gtfs_100x   | transfers                 | f               |                 2
+ gtfs_100x   | transfers                 | p               |                 1
+ gtfs_100x   | trips                     | f               |                 3
+ gtfs_100x   | trips                     | p               |                 1
+ gtfs_10x    | agency                    | f               |                 1
+ gtfs_10x    | agency                    | p               |                 1
+ gtfs_10x    | calendar                  | c               |                 7
+ gtfs_10x    | calendar                  | p               |                 1
+ gtfs_10x    | fare_attributes           | f               |                 1
+ gtfs_10x    | fare_attributes           | p               |                 1
+ gtfs_10x    | fare_rules                | f               |                 2
+ gtfs_10x    | fare_rules                | p               |                 1
+ gtfs_10x    | frequencies               | f               |                 1
+ gtfs_10x    | frequencies               | p               |                 1
+ gtfs_10x    | routes                    | f               |                 2
+ gtfs_10x    | routes                    | p               |                 1
+ gtfs_10x    | shapes_master             | p               |                 1
+ gtfs_10x    | shapes_points             | f               |                 1
+ gtfs_10x    | shapes_points             | p               |                 1
+ gtfs_10x    | stop_times                | f               |                 2
+ gtfs_10x    | stop_times                | p               |                 1
+ gtfs_10x    | stops                     | c               |                 2
+ gtfs_10x    | stops                     | p               |                 1
+ gtfs_10x    | ticketing_deep_links      | p               |                 1
+ gtfs_10x    | ticketing_identifiers     | f               |                 2
+ gtfs_10x    | ticketing_identifiers     | p               |                 1
+ gtfs_10x    | ticketing_identifiers_raw | p               |                 1
+ gtfs_10x    | transfers                 | f               |                 2
+ gtfs_10x    | transfers                 | p               |                 1
+ gtfs_10x    | trips                     | f               |                 3
+ gtfs_10x    | trips                     | p               |                 1
+ gtfs_clean  | agency                    | f               |                 1
+ gtfs_clean  | agency                    | p               |                 1
+ gtfs_clean  | calendar                  | c               |                 7
+ gtfs_clean  | calendar                  | p               |                 1
+ gtfs_clean  | fare_attributes           | f               |                 1
+ gtfs_clean  | fare_attributes           | p               |                 1
+ gtfs_clean  | fare_rules                | f               |                 2
+ gtfs_clean  | fare_rules                | p               |                 1
+ gtfs_clean  | frequencies               | f               |                 1
+ gtfs_clean  | frequencies               | p               |                 1
+ gtfs_clean  | routes                    | f               |                 2
+ gtfs_clean  | routes                    | p               |                 1
+ gtfs_clean  | shapes_master             | p               |                 1
+ gtfs_clean  | shapes_points             | f               |                 1
+ gtfs_clean  | shapes_points             | p               |                 1
+ gtfs_clean  | stop_times                | f               |                 2
+ gtfs_clean  | stop_times                | p               |                 1
+ gtfs_clean  | stops                     | c               |                 2
+ gtfs_clean  | stops                     | p               |                 1
+ gtfs_clean  | ticketing_deep_links      | p               |                 1
+ gtfs_clean  | ticketing_identifiers     | f               |                 2
+ gtfs_clean  | ticketing_identifiers     | p               |                 1
+ gtfs_clean  | ticketing_identifiers_raw | p               |                 1
+ gtfs_clean  | transfers                 | f               |                 2
+ gtfs_clean  | transfers                 | p               |                 1
+ gtfs_clean  | trips                     | f               |                 3
+ gtfs_clean  | trips                     | p               |                 1
+(81 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\inspect_foreign_keys.sql"
+Password for user postgres: 
+
+ schema_name |      child_table      |         constraint_name         |     parent_table     |                                              relationship                                               
+-------------+-----------------------+---------------------------------+----------------------+---------------------------------------------------------------------------------------------------------
+ gtfs_100x   | agency                | fk_agency_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_100x.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_100x   | fare_attributes       | fk_fare_agency                  | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_100x.agency(agency_id)
+ gtfs_100x   | fare_rules            | fk_fare_rules_fare              | fare_attributes      | FOREIGN KEY (fare_id) REFERENCES gtfs_100x.fare_attributes(fare_id)
+ gtfs_100x   | fare_rules            | fk_fare_rules_route             | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_100x.routes(route_id)
+ gtfs_100x   | frequencies           | fk_frequencies_trip             | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_100x.trips(trip_id)
+ gtfs_100x   | routes                | fk_routes_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_100x.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_100x   | routes                | fk_routes_agency                | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_100x.agency(agency_id)
+ gtfs_100x   | shapes_points         | fk_shape_points_master          | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_100x.shapes_master(shape_id)
+ gtfs_100x   | stop_times            | fk_stop_times_trip              | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_100x.trips(trip_id)
+ gtfs_100x   | stop_times            | fk_stop_times_stop              | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_100x.stops(stop_id)
+ gtfs_100x   | ticketing_identifiers | fk_ticketing_identifiers_stop   | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_100x.stops(stop_id)
+ gtfs_100x   | ticketing_identifiers | fk_ticketing_identifiers_agency | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_100x.agency(agency_id)
+ gtfs_100x   | transfers             | fk_transfers_to_stop            | stops                | FOREIGN KEY (to_stop_id) REFERENCES gtfs_100x.stops(stop_id)
+ gtfs_100x   | transfers             | fk_transfers_from_stop          | stops                | FOREIGN KEY (from_stop_id) REFERENCES gtfs_100x.stops(stop_id)
+ gtfs_100x   | trips                 | fk_trips_calendar               | calendar             | FOREIGN KEY (service_id) REFERENCES gtfs_100x.calendar(service_id)
+ gtfs_100x   | trips                 | fk_trips_route                  | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_100x.routes(route_id)
+ gtfs_100x   | trips                 | fk_trips_shape                  | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_100x.shapes_master(shape_id)
+ gtfs_10x    | agency                | fk_agency_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_10x.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_10x    | fare_attributes       | fk_fare_agency                  | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_10x.agency(agency_id)
+ gtfs_10x    | fare_rules            | fk_fare_rules_fare              | fare_attributes      | FOREIGN KEY (fare_id) REFERENCES gtfs_10x.fare_attributes(fare_id)
+ gtfs_10x    | fare_rules            | fk_fare_rules_route             | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_10x.routes(route_id)
+ gtfs_10x    | frequencies           | fk_frequencies_trip             | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_10x.trips(trip_id)
+ gtfs_10x    | routes                | fk_routes_agency                | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_10x.agency(agency_id)
+ gtfs_10x    | routes                | fk_routes_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_10x.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_10x    | shapes_points         | fk_shape_points_master          | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_10x.shapes_master(shape_id)
+ gtfs_10x    | stop_times            | fk_stop_times_trip              | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_10x.trips(trip_id)
+ gtfs_10x    | stop_times            | fk_stop_times_stop              | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_10x.stops(stop_id)
+ gtfs_10x    | ticketing_identifiers | fk_ticketing_identifiers_stop   | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_10x.stops(stop_id)
+ gtfs_10x    | ticketing_identifiers | fk_ticketing_identifiers_agency | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_10x.agency(agency_id)
+ gtfs_10x    | transfers             | fk_transfers_from_stop          | stops                | FOREIGN KEY (from_stop_id) REFERENCES gtfs_10x.stops(stop_id)
+ gtfs_10x    | transfers             | fk_transfers_to_stop            | stops                | FOREIGN KEY (to_stop_id) REFERENCES gtfs_10x.stops(stop_id)
+ gtfs_10x    | trips                 | fk_trips_shape                  | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_10x.shapes_master(shape_id)
+ gtfs_10x    | trips                 | fk_trips_route                  | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_10x.routes(route_id)
+ gtfs_10x    | trips                 | fk_trips_calendar               | calendar             | FOREIGN KEY (service_id) REFERENCES gtfs_10x.calendar(service_id)
+ gtfs_clean  | agency                | fk_agency_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_clean.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_clean  | fare_attributes       | fk_fare_agency                  | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_clean.agency(agency_id)
+ gtfs_clean  | fare_rules            | fk_fare_rules_route             | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_clean.routes(route_id)
+ gtfs_clean  | fare_rules            | fk_fare_rules_fare              | fare_attributes      | FOREIGN KEY (fare_id) REFERENCES gtfs_clean.fare_attributes(fare_id)
+ gtfs_clean  | frequencies           | fk_frequencies_trip             | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_clean.trips(trip_id)
+ gtfs_clean  | routes                | fk_routes_deep_link             | ticketing_deep_links | FOREIGN KEY (ticketing_deep_link_id) REFERENCES gtfs_clean.ticketing_deep_links(ticketing_deep_link_id)
+ gtfs_clean  | routes                | fk_routes_agency                | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_clean.agency(agency_id)
+ gtfs_clean  | shapes_points         | fk_shape_points_master          | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_clean.shapes_master(shape_id)
+ gtfs_clean  | stop_times            | fk_stop_times_stop              | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_clean.stops(stop_id)
+ gtfs_clean  | stop_times            | fk_stop_times_trip              | trips                | FOREIGN KEY (trip_id) REFERENCES gtfs_clean.trips(trip_id)
+ gtfs_clean  | ticketing_identifiers | fk_ticketing_identifiers_stop   | stops                | FOREIGN KEY (stop_id) REFERENCES gtfs_clean.stops(stop_id)
+ gtfs_clean  | ticketing_identifiers | fk_ticketing_identifiers_agency | agency               | FOREIGN KEY (agency_id) REFERENCES gtfs_clean.agency(agency_id)
+ gtfs_clean  | transfers             | fk_transfers_to_stop            | stops                | FOREIGN KEY (to_stop_id) REFERENCES gtfs_clean.stops(stop_id)
+ gtfs_clean  | transfers             | fk_transfers_from_stop          | stops                | FOREIGN KEY (from_stop_id) REFERENCES gtfs_clean.stops(stop_id)
+ gtfs_clean  | trips                 | fk_trips_route                  | routes               | FOREIGN KEY (route_id) REFERENCES gtfs_clean.routes(route_id)
+ gtfs_clean  | trips                 | fk_trips_shape                  | shapes_master        | FOREIGN KEY (shape_id) REFERENCES gtfs_clean.shapes_master(shape_id)
+ gtfs_clean  | trips                 | fk_trips_calendar               | calendar             | FOREIGN KEY (service_id) REFERENCES gtfs_clean.calendar(service_id)
+(51 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\validate_orphan_records.sql"
+Password for user postgres: 
+
+ schema_name |    relationship     | orphan_records 
+-------------+---------------------+----------------
+ gtfs_clean  | stop_times -> trips |              0
+ gtfs_clean  | stop_times -> stops |              0
+ gtfs_10x    | stop_times -> stops |              0
+ gtfs_10x    | stop_times -> trips |              0
+ gtfs_100x   | stop_times -> stops |              0
+ gtfs_100x   | stop_times -> trips |              0
+(6 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\validate_indexes.sql"
+Password for user postgres: 
+
+ schemaname |         tablename         |           indexname            |                                                          indexdef                                                           
+------------+---------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------
+ gtfs_100x  | agency                    | agency_pkey                    | CREATE UNIQUE INDEX agency_pkey ON gtfs_100x.agency USING btree (agency_id)
+ gtfs_100x  | calendar                  | calendar_pkey                  | CREATE UNIQUE INDEX calendar_pkey ON gtfs_100x.calendar USING btree (service_id)
+ gtfs_100x  | fare_attributes           | fare_attributes_pkey           | CREATE UNIQUE INDEX fare_attributes_pkey ON gtfs_100x.fare_attributes USING btree (fare_id)
+ gtfs_100x  | fare_rules                | fare_rules_pkey                | CREATE UNIQUE INDEX fare_rules_pkey ON gtfs_100x.fare_rules USING btree (fare_id, route_id)
+ gtfs_100x  | frequencies               | frequencies_pkey               | CREATE UNIQUE INDEX frequencies_pkey ON gtfs_100x.frequencies USING btree (trip_id, start_time)
+ gtfs_100x  | routes                    | routes_agency_id_idx           | CREATE INDEX routes_agency_id_idx ON gtfs_100x.routes USING btree (agency_id)
+ gtfs_100x  | routes                    | routes_pkey                    | CREATE UNIQUE INDEX routes_pkey ON gtfs_100x.routes USING btree (route_id)
+ gtfs_100x  | shapes_master             | shapes_master_pkey             | CREATE UNIQUE INDEX shapes_master_pkey ON gtfs_100x.shapes_master USING btree (shape_id)
+ gtfs_100x  | shapes_points             | shapes_points_pkey             | CREATE UNIQUE INDEX shapes_points_pkey ON gtfs_100x.shapes_points USING btree (shape_id, shape_pt_sequence)
+ gtfs_100x  | shapes_points             | shapes_points_shape_id_idx     | CREATE INDEX shapes_points_shape_id_idx ON gtfs_100x.shapes_points USING btree (shape_id)
+ gtfs_100x  | stop_times                | stop_times_arrival_time_idx    | CREATE INDEX stop_times_arrival_time_idx ON gtfs_100x.stop_times USING btree (arrival_time)
+ gtfs_100x  | stop_times                | stop_times_pkey                | CREATE UNIQUE INDEX stop_times_pkey ON gtfs_100x.stop_times USING btree (trip_id, stop_sequence)
+ gtfs_100x  | stop_times                | stop_times_stop_id_idx         | CREATE INDEX stop_times_stop_id_idx ON gtfs_100x.stop_times USING btree (stop_id)
+ gtfs_100x  | stops                     | stops_pkey                     | CREATE UNIQUE INDEX stops_pkey ON gtfs_100x.stops USING btree (stop_id)
+ gtfs_100x  | stops                     | stops_stop_lat_stop_lon_idx    | CREATE INDEX stops_stop_lat_stop_lon_idx ON gtfs_100x.stops USING btree (stop_lat, stop_lon)
+ gtfs_100x  | ticketing_deep_links      | ticketing_deep_links_pkey      | CREATE UNIQUE INDEX ticketing_deep_links_pkey ON gtfs_100x.ticketing_deep_links USING btree (ticketing_deep_link_id)
+ gtfs_100x  | ticketing_identifiers     | ticketing_identifiers_pkey     | CREATE UNIQUE INDEX ticketing_identifiers_pkey ON gtfs_100x.ticketing_identifiers USING btree (ticketing_stop_id, stop_id)
+ gtfs_100x  | ticketing_identifiers_raw | ticketing_identifiers_raw_pkey | CREATE UNIQUE INDEX ticketing_identifiers_raw_pkey ON gtfs_100x.ticketing_identifiers_raw USING btree (raw_row_id)
+ gtfs_100x  | transfers                 | transfers_pkey                 | CREATE UNIQUE INDEX transfers_pkey ON gtfs_100x.transfers USING btree (from_stop_id, to_stop_id)
+ gtfs_100x  | trips                     | trips_pkey                     | CREATE UNIQUE INDEX trips_pkey ON gtfs_100x.trips USING btree (trip_id)
+ gtfs_100x  | trips                     | trips_route_id_idx             | CREATE INDEX trips_route_id_idx ON gtfs_100x.trips USING btree (route_id)
+ gtfs_100x  | trips                     | trips_service_id_idx           | CREATE INDEX trips_service_id_idx ON gtfs_100x.trips USING btree (service_id)
+ gtfs_10x   | agency                    | agency_pkey                    | CREATE UNIQUE INDEX agency_pkey ON gtfs_10x.agency USING btree (agency_id)
+ gtfs_10x   | calendar                  | calendar_pkey                  | CREATE UNIQUE INDEX calendar_pkey ON gtfs_10x.calendar USING btree (service_id)
+ gtfs_10x   | fare_attributes           | fare_attributes_pkey           | CREATE UNIQUE INDEX fare_attributes_pkey ON gtfs_10x.fare_attributes USING btree (fare_id)
+ gtfs_10x   | fare_rules                | fare_rules_pkey                | CREATE UNIQUE INDEX fare_rules_pkey ON gtfs_10x.fare_rules USING btree (fare_id, route_id)
+ gtfs_10x   | frequencies               | frequencies_pkey               | CREATE UNIQUE INDEX frequencies_pkey ON gtfs_10x.frequencies USING btree (trip_id, start_time)
+ gtfs_10x   | routes                    | routes_agency_id_idx           | CREATE INDEX routes_agency_id_idx ON gtfs_10x.routes USING btree (agency_id)
+ gtfs_10x   | routes                    | routes_pkey                    | CREATE UNIQUE INDEX routes_pkey ON gtfs_10x.routes USING btree (route_id)
+ gtfs_10x   | shapes_master             | shapes_master_pkey             | CREATE UNIQUE INDEX shapes_master_pkey ON gtfs_10x.shapes_master USING btree (shape_id)
+ gtfs_10x   | shapes_points             | shapes_points_pkey             | CREATE UNIQUE INDEX shapes_points_pkey ON gtfs_10x.shapes_points USING btree (shape_id, shape_pt_sequence)
+ gtfs_10x   | shapes_points             | shapes_points_shape_id_idx     | CREATE INDEX shapes_points_shape_id_idx ON gtfs_10x.shapes_points USING btree (shape_id)
+ gtfs_10x   | stop_times                | stop_times_arrival_time_idx    | CREATE INDEX stop_times_arrival_time_idx ON gtfs_10x.stop_times USING btree (arrival_time)
+ gtfs_10x   | stop_times                | stop_times_pkey                | CREATE UNIQUE INDEX stop_times_pkey ON gtfs_10x.stop_times USING btree (trip_id, stop_sequence)
+ gtfs_10x   | stop_times                | stop_times_stop_id_idx         | CREATE INDEX stop_times_stop_id_idx ON gtfs_10x.stop_times USING btree (stop_id)
+ gtfs_10x   | stops                     | stops_pkey                     | CREATE UNIQUE INDEX stops_pkey ON gtfs_10x.stops USING btree (stop_id)
+ gtfs_10x   | stops                     | stops_stop_lat_stop_lon_idx    | CREATE INDEX stops_stop_lat_stop_lon_idx ON gtfs_10x.stops USING btree (stop_lat, stop_lon)
+ gtfs_10x   | ticketing_deep_links      | ticketing_deep_links_pkey      | CREATE UNIQUE INDEX ticketing_deep_links_pkey ON gtfs_10x.ticketing_deep_links USING btree (ticketing_deep_link_id)
+ gtfs_10x   | ticketing_identifiers     | ticketing_identifiers_pkey     | CREATE UNIQUE INDEX ticketing_identifiers_pkey ON gtfs_10x.ticketing_identifiers USING btree (ticketing_stop_id, stop_id)
+ gtfs_10x   | ticketing_identifiers_raw | ticketing_identifiers_raw_pkey | CREATE UNIQUE INDEX ticketing_identifiers_raw_pkey ON gtfs_10x.ticketing_identifiers_raw USING btree (raw_row_id)
+ gtfs_10x   | transfers                 | transfers_pkey                 | CREATE UNIQUE INDEX transfers_pkey ON gtfs_10x.transfers USING btree (from_stop_id, to_stop_id)
+ gtfs_10x   | trips                     | trips_pkey                     | CREATE UNIQUE INDEX trips_pkey ON gtfs_10x.trips USING btree (trip_id)
+ gtfs_10x   | trips                     | trips_route_id_idx             | CREATE INDEX trips_route_id_idx ON gtfs_10x.trips USING btree (route_id)
+ gtfs_10x   | trips                     | trips_service_id_idx           | CREATE INDEX trips_service_id_idx ON gtfs_10x.trips USING btree (service_id)
+ gtfs_clean | agency                    | agency_pkey                    | CREATE UNIQUE INDEX agency_pkey ON gtfs_clean.agency USING btree (agency_id)
+ gtfs_clean | calendar                  | calendar_pkey                  | CREATE UNIQUE INDEX calendar_pkey ON gtfs_clean.calendar USING btree (service_id)
+ gtfs_clean | fare_attributes           | fare_attributes_pkey           | CREATE UNIQUE INDEX fare_attributes_pkey ON gtfs_clean.fare_attributes USING btree (fare_id)
+ gtfs_clean | fare_rules                | fare_rules_pkey                | CREATE UNIQUE INDEX fare_rules_pkey ON gtfs_clean.fare_rules USING btree (fare_id, route_id)
+ gtfs_clean | frequencies               | frequencies_pkey               | CREATE UNIQUE INDEX frequencies_pkey ON gtfs_clean.frequencies USING btree (trip_id, start_time)
+ gtfs_clean | routes                    | idx_routes_agency_id           | CREATE INDEX idx_routes_agency_id ON gtfs_clean.routes USING btree (agency_id)
+ gtfs_clean | routes                    | routes_pkey                    | CREATE UNIQUE INDEX routes_pkey ON gtfs_clean.routes USING btree (route_id)
+ gtfs_clean | shapes_master             | shapes_master_pkey             | CREATE UNIQUE INDEX shapes_master_pkey ON gtfs_clean.shapes_master USING btree (shape_id)
+ gtfs_clean | shapes_points             | idx_shapes_points_shape_id     | CREATE INDEX idx_shapes_points_shape_id ON gtfs_clean.shapes_points USING btree (shape_id)
+ gtfs_clean | shapes_points             | shapes_points_pkey             | CREATE UNIQUE INDEX shapes_points_pkey ON gtfs_clean.shapes_points USING btree (shape_id, shape_pt_sequence)
+ gtfs_clean | stop_times                | idx_stop_times_arrival_time    | CREATE INDEX idx_stop_times_arrival_time ON gtfs_clean.stop_times USING btree (arrival_time)
+ gtfs_clean | stop_times                | idx_stop_times_stop_id         | CREATE INDEX idx_stop_times_stop_id ON gtfs_clean.stop_times USING btree (stop_id)
+ gtfs_clean | stop_times                | stop_times_pkey                | CREATE UNIQUE INDEX stop_times_pkey ON gtfs_clean.stop_times USING btree (trip_id, stop_sequence)
+ gtfs_clean | stops                     | idx_stops_coordinates          | CREATE INDEX idx_stops_coordinates ON gtfs_clean.stops USING btree (stop_lat, stop_lon)
+ gtfs_clean | stops                     | stops_pkey                     | CREATE UNIQUE INDEX stops_pkey ON gtfs_clean.stops USING btree (stop_id)
+ gtfs_clean | ticketing_deep_links      | ticketing_deep_links_pkey      | CREATE UNIQUE INDEX ticketing_deep_links_pkey ON gtfs_clean.ticketing_deep_links USING btree (ticketing_deep_link_id)
+ gtfs_clean | ticketing_identifiers     | ticketing_identifiers_pkey     | CREATE UNIQUE INDEX ticketing_identifiers_pkey ON gtfs_clean.ticketing_identifiers USING btree (ticketing_stop_id, stop_id)
+ gtfs_clean | ticketing_identifiers_raw | ticketing_identifiers_raw_pkey | CREATE UNIQUE INDEX ticketing_identifiers_raw_pkey ON gtfs_clean.ticketing_identifiers_raw USING btree (raw_row_id)
+ gtfs_clean | transfers                 | transfers_pkey                 | CREATE UNIQUE INDEX transfers_pkey ON gtfs_clean.transfers USING btree (from_stop_id, to_stop_id)
+ gtfs_clean | trips                     | idx_trips_route_id             | CREATE INDEX idx_trips_route_id ON gtfs_clean.trips USING btree (route_id)
+ gtfs_clean | trips                     | idx_trips_service_id           | CREATE INDEX idx_trips_service_id ON gtfs_clean.trips USING btree (service_id)
+ gtfs_clean | trips                     | trips_pkey                     | CREATE UNIQUE INDEX trips_pkey ON gtfs_clean.trips USING btree (trip_id)
+(66 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\database_size.sql"
+Password for user postgres: 
+
+ schema_name | total_size | size_bytes 
+-------------+------------+------------
+ gtfs_100x   | 3550 MB    | 3722846208
+ gtfs_10x    | 336 MB     |  351920128
+ gtfs_clean  | 33 MB      |   35061760
+(3 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\analyze_all.sql"
+Password for user postgres: 
+
+psql:Database/PostgreSQL/analyze_all.sql:1: ERROR:  relation "gtfs_clean" does not exist
+psql:Database/PostgreSQL/analyze_all.sql:2: ERROR:  relation "gtfs_10x" does not exist
+psql:Database/PostgreSQL/analyze_all.sql:3: ERROR:  relation "gtfs_100x" does not exist
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\analyze_all.sql"
+Password for user postgres: 
+
+psql: error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\analyze_all.sql"
+Password for user postgres: 
+
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.shapes_master
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.stops
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.ticketing_identifiers_raw
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.shapes_points
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.agency
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.fare_attributes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.routes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.ticketing_deep_links
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.trips
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.calendar
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.stop_times
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.frequencies
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.fare_rules
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.transfers
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_clean.ticketing_identifiers
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.trips
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.ticketing_identifiers_raw
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.fare_rules
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.transfers
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.routes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.calendar
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.ticketing_deep_links
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.agency
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.frequencies
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.stop_times
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.stops
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.shapes_master
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.fare_attributes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.shapes_points
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_10x.ticketing_identifiers
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.routes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.trips
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.stops
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.shapes_master
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.ticketing_deep_links
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.shapes_points
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.calendar
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.agency
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.ticketing_identifiers_raw
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.fare_attributes
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.stop_times
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.frequencies
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.fare_rules
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.transfers
+psql:Database/PostgreSQL/analyze_all.sql:30: NOTICE:  Analyzed gtfs_100x.ticketing_identifiers
+DO
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\benchmark_queries.sql" *> ".\Benchmark\postgresql_benchmark_raw.txt"
+Password for user postgres: 
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\benchmark_queries.sql" *> ".\Benchmark\postgresql_benchmark_raw.txt"
+Password for user postgres: 
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\benchmark_queries.sql" *> ".\Benchmark\postgresql_benchmark_raw.txt"
+Password for user postgres: 
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\benchmark_queries.sql" *> ".\Benchmark\PostgreSQL\09_benchmark_raw.txt"
+Password for user postgres: 
+
+PS C:\Users\N7N0L\Documents\BIG DATA> Test-Path ".\Benchmark\postgresql_benchmark_raw.txt"
+True
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-Item ".\Benchmark\postgresql_benchmark_raw.txt" |
+>> Select-Object Name, Length, LastWriteTime
+
+Name                         Length LastWriteTime        
+----                         ------ -------------        
+postgresql_benchmark_raw.txt  19210 29/11/2026 1:37:13 PM
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" -U postgres -d transjakarta -P pager=off -f ".\Database\PostgreSQL\benchmark_queries.sql" 2>&1 |
+>> Tee-Object -FilePath ".\Benchmark\PostgreSQL\postgresql_benchmark_raw.txt"
+Password for user postgres: 
+
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..17.94 rows=694 width=145) (actual time=0.009..0.060 rows=694 loops=1)
+   Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=140
+ Planning Time: 0.438 ms
+ Execution Time: 0.095 ms
+(6 rows)
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..182.40 rows=6940 width=156) (actual time=0.007..0.395 rows=6940 loops=1)
+   Buffers: shared hit=113
+ Planning:
+   Buffers: shared hit=80
+ Planning Time: 0.202 ms
+ Execution Time: 0.532 ms
+(6 rows)
+
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..1969.76 rows=72176 width=159) (actual time=0.008..4.711 rows=72176 loops=1)
+   Buffers: shared hit=1248
+ Planning:
+   Buffers: shared hit=80
+ Planning Time: 0.207 ms
+ Execution Time: 6.280 ms
+(6 rows)
+
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=4.32..11.66 rows=3 width=145) (actual time=0.054..0.058 rows=10 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=4
+   Buffers: shared hit=8
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.014..0.014 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..17.94 rows=694 width=4) (actual time=0.012..0.012 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on idx_trips_route_id  (cost=0.00..4.30 rows=3 width=0) (actual time=0.049..0.049 rows=10 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.299 ms
+ Execution Time: 0.082 ms
+(16 rows)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=4.53..71.48 rows=29 width=156) (actual time=0.037..0.110 rows=100 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=44
+   Buffers: shared hit=48
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.009..0.010 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..182.40 rows=6940 width=4) (actual time=0.009..0.009 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on trips_route_id_idx  (cost=0.00..4.50 rows=29 width=0) (actual time=0.030..0.030 rows=100 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning Time: 0.072 ms
+ Execution Time: 0.129 ms
+(14 rows)
+
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=6.64..709.80 rows=299 width=159) (actual time=0.131..0.900 rows=1040 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=474
+   Buffers: shared hit=478
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.008..0.008 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..1969.76 rows=72176 width=4) (actual time=0.007..0.008 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on trips_route_id_idx  (cost=0.00..6.54 rows=299 width=0) (actual time=0.092..0.092 rows=1040 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning Time: 0.066 ms
+ Execution Time: 0.946 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..29.22 rows=694 width=19) (actual time=0.079..0.235 rows=694 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=15
+   ->  Seq Scan on trips t  (cost=0.00..17.94 rows=694 width=15) (actual time=0.009..0.047 rows=694 loops=1)
+         Buffers: shared hit=11
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.057..0.057 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.006..0.033 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=174
+ Planning Time: 0.809 ms
+ Execution Time: 0.271 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..210.36 rows=6940 width=24) (actual time=0.064..1.862 rows=6940 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=117
+   ->  Seq Scan on trips t  (cost=0.00..182.40 rows=6940 width=20) (actual time=0.007..0.394 rows=6940 loops=1)
+         Buffers: shared hit=113
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.052..0.053 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.007..0.031 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 0.528 ms
+ Execution Time: 2.061 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..2171.97 rows=72176 width=26) (actual time=0.068..17.863 rows=72176 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=1252
+   ->  Seq Scan on trips t  (cost=0.00..1969.76 rows=72176 width=22) (actual time=0.007..3.606 rows=72176 loops=1)
+         Buffers: shared hit=1248
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.056..0.058 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.008..0.035 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 0.540 ms
+ Execution Time: 19.693 ms
+(14 rows)
+
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=21.41..23.82 rows=241 width=12) (actual time=0.167..0.184 rows=241 loops=1)
+   Group Key: route_id
+   Batches: 1  Memory Usage: 45kB
+   Buffers: shared hit=11
+   ->  Seq Scan on trips  (cost=0.00..17.94 rows=694 width=4) (actual time=0.008..0.053 rows=694 loops=1)
+         Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.111 ms
+ Execution Time: 0.227 ms
+(10 rows)
+
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.28..185.49 rows=241 width=12) (actual time=0.038..0.835 rows=241 loops=1)
+   Group Key: route_id
+   Buffers: shared hit=11
+   ->  Index Only Scan using trips_route_id_idx on trips  (cost=0.28..148.38 rows=6940 width=4) (actual time=0.012..0.350 rows=6940 loops=1)
+         Heap Fetches: 0
+         Buffers: shared hit=11
+ Planning Time: 0.059 ms
+ Execution Time: 0.860 ms
+(8 rows)
+
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.29..1978.21 rows=241 width=12) (actual time=0.224..8.030 rows=241 loops=1)
+   Group Key: route_id
+   Buffers: shared hit=79
+   ->  Index Only Scan using trips_route_id_idx on trips  (cost=0.29..1614.92 rows=72176 width=4) (actual time=0.008..3.616 rows=72176 loops=1)
+         Heap Fetches: 0
+         Buffers: shared hit=79
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.091 ms
+ Execution Time: 8.058 ms
+(10 rows)
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> powershell -ExecutionPolicy Bypass -File ".\Scripts\run_postgresql_benchmark.ps1"
+========================================
+POSTGRESQL BENCHMARK
+========================================
+Output: C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\postgresql_benchmark_raw.txt
+Started: 11/29/2026 13:42:19
+========================================
+Password for user postgres: 
+
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..17.94 rows=694 width=145) (actual time=0.009..0.083 rows=694 loops=1)
+   Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=140
+ Planning Time: 0.452 ms
+ Execution Time: 0.117 ms
+(6 rows)
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..182.40 rows=6940 width=156) (actual time=0.007..0.390 rows=6940 loops=1)
+   Buffers: shared hit=113
+ Planning:
+   Buffers: shared hit=80
+ Planning Time: 0.227 ms
+ Execution Time: 0.540 ms
+(6 rows)
+
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on trips  (cost=0.00..1969.76 rows=72176 width=159) (actual time=0.008..4.718 rows=72176 loops=1)
+   Buffers: shared hit=1248
+ Planning:
+   Buffers: shared hit=80
+ Planning Time: 0.222 ms
+ Execution Time: 6.370 ms
+(6 rows)
+
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=4.32..11.66 rows=3 width=145) (actual time=0.069..0.072 rows=10 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=4
+   Buffers: shared hit=8
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.013..0.013 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..17.94 rows=694 width=4) (actual time=0.011..0.011 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on idx_trips_route_id  (cost=0.00..4.30 rows=3 width=0) (actual time=0.062..0.063 rows=10 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.249 ms
+ Execution Time: 0.095 ms
+(16 rows)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=4.53..71.48 rows=29 width=156) (actual time=0.039..0.098 rows=100 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=44
+   Buffers: shared hit=48
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.009..0.009 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..182.40 rows=6940 width=4) (actual time=0.009..0.009 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on trips_route_id_idx  (cost=0.00..4.50 rows=29 width=0) (actual time=0.031..0.031 rows=100 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning Time: 0.073 ms
+ Execution Time: 0.127 ms
+(14 rows)
+
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on trips  (cost=6.64..709.80 rows=299 width=159) (actual time=0.127..0.806 rows=1040 loops=1)
+   Recheck Cond: (route_id = (InitPlan 1).col1)
+   Heap Blocks: exact=474
+   Buffers: shared hit=478
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.03 rows=1 width=4) (actual time=0.008..0.008 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on trips trips_1  (cost=0.00..1969.76 rows=72176 width=4) (actual time=0.007..0.007 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Bitmap Index Scan on trips_route_id_idx  (cost=0.00..6.54 rows=299 width=0) (actual time=0.086..0.086 rows=1040 loops=1)
+         Index Cond: (route_id = (InitPlan 1).col1)
+         Buffers: shared hit=4
+ Planning Time: 0.076 ms
+ Execution Time: 0.844 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..29.22 rows=694 width=19) (actual time=0.077..0.253 rows=694 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=15
+   ->  Seq Scan on trips t  (cost=0.00..17.94 rows=694 width=15) (actual time=0.009..0.052 rows=694 loops=1)
+         Buffers: shared hit=11
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.059..0.059 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.005..0.034 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=174
+ Planning Time: 0.675 ms
+ Execution Time: 0.290 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..210.36 rows=6940 width=24) (actual time=0.061..1.995 rows=6940 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=117
+   ->  Seq Scan on trips t  (cost=0.00..182.40 rows=6940 width=20) (actual time=0.006..0.388 rows=6940 loops=1)
+         Buffers: shared hit=113
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.051..0.052 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.004..0.030 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 0.484 ms
+ Execution Time: 2.231 ms
+(14 rows)
+
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=9.42..2171.97 rows=72176 width=26) (actual time=0.068..18.819 rows=72176 loops=1)
+   Hash Cond: (t.route_id = r.route_id)
+   Buffers: shared hit=1252
+   ->  Seq Scan on trips t  (cost=0.00..1969.76 rows=72176 width=22) (actual time=0.007..3.684 rows=72176 loops=1)
+         Buffers: shared hit=1248
+   ->  Hash  (cost=6.41..6.41 rows=241 width=8) (actual time=0.056..0.058 rows=241 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 18kB
+         Buffers: shared hit=4
+         ->  Seq Scan on routes r  (cost=0.00..6.41 rows=241 width=8) (actual time=0.007..0.033 rows=241 loops=1)
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 0.523 ms
+ Execution Time: 20.782 ms
+(14 rows)
+
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=21.41..23.82 rows=241 width=12) (actual time=0.170..0.188 rows=241 loops=1)
+   Group Key: route_id
+   Batches: 1  Memory Usage: 45kB
+   Buffers: shared hit=11
+   ->  Seq Scan on trips  (cost=0.00..17.94 rows=694 width=4) (actual time=0.007..0.047 rows=694 loops=1)
+         Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.094 ms
+ Execution Time: 0.227 ms
+(10 rows)
+
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.28..185.49 rows=241 width=12) (actual time=0.034..0.808 rows=241 loops=1)
+   Group Key: route_id
+   Buffers: shared hit=11
+   ->  Index Only Scan using trips_route_id_idx on trips  (cost=0.28..148.38 rows=6940 width=4) (actual time=0.012..0.349 rows=6940 loops=1)
+         Heap Fetches: 0
+         Buffers: shared hit=11
+ Planning Time: 0.060 ms
+ Execution Time: 0.835 ms
+(8 rows)
+
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.29..1978.21 rows=241 width=12) (actual time=0.207..7.882 rows=241 loops=1)
+   Group Key: route_id
+   Buffers: shared hit=79
+   ->  Index Only Scan using trips_route_id_idx on trips  (cost=0.29..1614.92 rows=72176 width=4) (actual time=0.006..3.619 rows=72176 loops=1)
+         Heap Fetches: 0
+         Buffers: shared hit=79
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.064 ms
+ Execution Time: 7.904 ms
+(10 rows)
+
+
+BENCHMARK COMPLETED
+Result: C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\postgresql_benchmark_raw.txt
+PS C:\Users\N7N0L\Documents\BIG DATA> python .\Database\PostgreSQL\benchmark_comparable.py
+PostgreSQL password: 
+
+========================================
+POSTGRESQL COMPARABLE BENCHMARK
+========================================
+gtfs_clean: 244,302 rows validated.
+gtfs_10x: 2,443,020 rows validated.
+gtfs_100x: 25,407,408 rows validated.
+
+DATASET: CLEAN
+
+Operation: COUNT
+Warm-up completed.
+Run 1 | 0.152771 s
+Run 2 | 0.143971 s
+Run 3 | 0.142025 s
+Run 4 | 0.144168 s
+Run 5 | 0.248614 s
+Run 6 | 0.140325 s
+Average: 0.161979 s
+Median: 0.144069 s
+Std Dev: 0.042659 s
+
+Operation: FILTER
+Warm-up completed.
+Run 1 | 0.139064 s
+Run 2 | 0.139005 s
+Run 3 | 0.136595 s
+Run 4 | 0.150328 s
+Run 5 | 0.144861 s
+Run 6 | 0.138379 s
+Average: 0.141372 s
+Median: 0.139034 s
+Std Dev: 0.005198 s
+
+Operation: AGGREGATION
+Warm-up completed.
+Run 1 | 0.254711 s
+Run 2 | 0.271594 s
+Run 3 | 0.281395 s
+Run 4 | 0.273018 s
+Run 5 | 0.268280 s
+Run 6 | 0.263495 s
+Average: 0.268749 s
+Median: 0.269937 s
+Std Dev: 0.009068 s
+
+DATASET: 10X
+
+Operation: COUNT
+Warm-up completed.
+Run 1 | 0.273633 s
+Run 2 | 0.260955 s
+Run 3 | 0.256333 s
+Run 4 | 0.256841 s
+Run 5 | 0.259728 s
+Run 6 | 0.273248 s
+Average: 0.263456 s
+Median: 0.260341 s
+Std Dev: 0.007926 s
+
+Operation: FILTER
+Warm-up completed.
+Run 1 | 0.268701 s
+Run 2 | 0.269126 s
+Run 3 | 0.267017 s
+Run 4 | 0.262535 s
+Run 5 | 0.275814 s
+Run 6 | 0.259363 s
+Average: 0.267093 s
+Median: 0.267859 s
+Std Dev: 0.005715 s
+
+Operation: AGGREGATION
+Warm-up completed.
+Run 1 | 0.331303 s
+Run 2 | 0.369475 s
+Run 3 | 0.326374 s
+Run 4 | 0.313174 s
+Run 5 | 0.330736 s
+Run 6 | 0.365915 s
+Average: 0.339496 s
+Median: 0.331019 s
+Std Dev: 0.022828 s
+
+DATASET: 100X
+
+Operation: COUNT
+Warm-up completed.
+Run 1 | 0.899298 s
+Run 2 | 0.889038 s
+Run 3 | 0.849812 s
+Run 4 | 0.772885 s
+Run 5 | 0.776513 s
+Run 6 | 0.804002 s
+Average: 0.831925 s
+Median: 0.826907 s
+Std Dev: 0.055600 s
+
+Operation: FILTER
+Warm-up completed.
+Run 1 | 1.073195 s
+Run 2 | 1.065347 s
+Run 3 | 1.091796 s
+Run 4 | 1.140779 s
+Run 5 | 1.104614 s
+Run 6 | 1.093572 s
+Average: 1.094884 s
+Median: 1.092684 s
+Std Dev: 0.026665 s
+
+Operation: AGGREGATION
+Warm-up completed.
+Run 1 | 2.228035 s
+Run 2 | 2.149640 s
+Run 3 | 2.153843 s
+Run 4 | 2.200293 s
+Run 5 | 2.178091 s
+Run 6 | 2.138854 s
+Average: 2.174793 s
+Median: 2.165967 s
+Std Dev: 0.034231 s
+
+========================================
+BENCHMARK COMPLETED
+Total measurements: 54
+Result saved: C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\postgresql_comparable_benchmark.csv
+========================================
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" `
+>> -U postgres -d transjakarta -P pager=off `
+>> -f ".\Database\PostgreSQL\database_size.sql"
+Password for user postgres: 
+
+ schema_name | total_size | size_bytes 
+-------------+------------+------------
+ gtfs_clean  | 33 MB      |   35061760
+ gtfs_10x    | 336 MB     |  351920128
+ gtfs_100x   | 3550 MB    | 3722846208
+(3 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> & "D:\Development\Databases\PostgreSQL\17\bin\psql.exe" `
+>> -U postgres -d transjakarta -P pager=off `
+>> -f ".\Database\PostgreSQL\analyze_stats.sql"
+Password for user postgres: 
+
+ schemaname |  table_name   | n_live_tup |         last_analyze          |       last_autoanalyze        
+------------+---------------+------------+-------------------------------+-------------------------------
+ gtfs_100x  | shapes_points |   25404989 | 2026-11-29 13:34:45.371397+07 | 2026-11-29 13:28:43.23578+07
+ gtfs_10x   | shapes_points |    2443020 | 2026-11-29 13:34:44.631911+07 | 2026-11-29 12:53:15.346261+07
+ gtfs_clean | shapes_points |     244302 | 2026-11-29 13:34:43.778357+07 | 2026-11-29 12:49:51.762376+07
+(3 rows)
+
+PS C:\Users\N7N0L\Documents\BIG DATA> 
+
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> Get-ChildItem ".\Benchmark" -Recurse -File |
+>> Where-Object {
+>>     $_.Extension -in ".csv", ".txt"
+>> } |
+>> Select-Object FullName, Length
+
+FullName                                                                                   Length
+--------                                                                                   ------
+C:\Users\N7N0L\Documents\BIG DATA\Benchmark\HDFS\hdfs_storage_size.txt                        511
+C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\explain_analysis.txt                     0
+C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\postgresql_benchmark_raw.txt         19210
+C:\Users\N7N0L\Documents\BIG DATA\Benchmark\PostgreSQL\postgresql_comparable_benchmark.csv   2192
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA> Import-Csv ".\Benchmark\PostgreSQL\postgresql_comparable_benchmark.csv" |
+>> Select-Object -First 5 |
+>> Format-Table
+
+dataset operation run execution_seconds returned_rows result_total
+------- --------- --- ----------------- ------------- ------------
+clean   COUNT     1   0.152770800       1             244302      
+clean   COUNT     2   0.143970600       1             244302      
+clean   COUNT     3   0.142025300       1             244302      
+clean   COUNT     4   0.144168300       1             244302      
+clean   COUNT     5   0.248613600       1             244302      
+
+PS C:\Users\N7N0L\Documents\BIG DATA> $files = @(
+>>     ".\Database\HDFS_Parquet\results\benchmark_count.csv",
+>>     ".\Database\HDFS_Parquet\results\benchmark_filter.csv",
+>>     ".\Database\HDFS_Parquet\results\benchmark_aggregation.csv",
+>>     ".\Database\HDFS_Parquet\results\10x\benchmark_count_10x.csv",
+>>     ".\Database\HDFS_Parquet\results\10x\benchmark_filter_10x.csv",
+>>     ".\Database\HDFS_Parquet\results\10x\benchmark_aggregation_10x.csv",
+>>     ".\Database\HDFS_Parquet\results\100x\benchmark_count_100x.csv",
+>>     ".\Database\HDFS_Parquet\results\100x\benchmark_filter_100x.csv",
+>>     ".\Database\HDFS_Parquet\results\100x\benchmark_aggregation_100x.csv"
+>> )
+>> 
+>> foreach ($file in $files) {
+>>     Write-Host "`n========== $file =========="
+>>     Import-Csv $file | Format-Table
+>> }
+
+========== .\Database\HDFS_Parquet\results\benchmark_count.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   0.200113372 0.152230232    
+2   0.162416983 0.156488395    
+3   0.146779554 0.136151092    
+4   0.139389226 0.124934326    
+5   0.113665051 0.084653097    
+6   0.115764740 0.094005150    
+
+
+
+========== .\Database\HDFS_Parquet\results\benchmark_filter.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   0.324673396 0.161359497    
+2   0.251807259 0.158930014    
+3   0.240864827 0.115859297    
+4   0.190869297 0.130738724    
+5   0.217497891 0.112835843    
+6   0.173025286 0.097370849    
+
+
+
+========== .\Database\HDFS_Parquet\results\benchmark_aggregation.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   0.318511613 0.256004419    
+2   0.259231820 0.207090657    
+3   0.277466075 0.158931038    
+4   0.237054723 0.158272791    
+5   0.245134919 0.134477116    
+6   0.211772159 0.138742738    
+
+
+
+========== .\Database\HDFS_Parquet\results\10x\benchmark_count_10x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   0.342249416 0.328274235    
+2   0.327572848 0.303304824    
+3   0.321761959 0.212039396    
+4   0.255896527 0.248981027    
+5   0.278849381 0.166827446    
+6   0.243253922 0.229814850    
+
+
+
+========== .\Database\HDFS_Parquet\results\10x\benchmark_filter_10x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   0.618481441 0.295714484    
+2   0.517391355 0.341591139    
+3   0.521789685 0.242993999    
+4   0.519873148 0.237888326    
+5   0.454729644 0.249411055    
+6   0.475268042 0.262935408    
+
+
+
+========== .\Database\HDFS_Parquet\results\10x\benchmark_aggregation_10x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   1.081051544 0.733528495    
+2   0.906083340 0.735425887    
+3   0.794280171 0.669130683    
+4   0.778788162 0.606599320    
+5   0.719888574 0.461374662    
+6   0.849913868 0.411244209    
+
+
+
+========== .\Database\HDFS_Parquet\results\100x\benchmark_count_100x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   1.314737013 0.272978437    
+2   1.031757381 0.256835890    
+3   1.122452231 0.224206223    
+4   0.945102968 0.180535125    
+5   1.059573656 0.161956373    
+6   1.051604831 0.184659572    
+
+
+
+========== .\Database\HDFS_Parquet\results\100x\benchmark_filter_100x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   3.694476477 0.536292504    
+2   3.810337223 0.453870322    
+3   3.358571501 0.416903039    
+4   3.442176090 0.365348672    
+5   3.173521603 0.350268026    
+6   3.271452650 0.436337155    
+
+
+
+========== .\Database\HDFS_Parquet\results\100x\benchmark_aggregation_100x.csv ==========
+
+run csv_seconds parquet_seconds
+--- ----------- ---------------
+1   4.454422823 1.306516679    
+2   4.401715375 1.091569988    
+3   4.393392856 1.105751997    
+4   4.399482081 1.139557592    
+5   8.698185758 1.527515800    
+6   5.858275624 1.807516038   

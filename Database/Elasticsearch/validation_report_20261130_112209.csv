@@ -1,0 +1,10 @@
+dataset,index,validation,postgresql_result,elasticsearch_result,status
+Clean,tj_shapes_clean,DOCUMENT_COUNT,244302,244302,PASS
+Clean,tj_shapes_clean,COUNT,244302,244302,PASS
+Clean,tj_shapes_clean,FILTER,147599,147599,PASS
+10x,tj_shapes_10x,DOCUMENT_COUNT,2443020,2443020,PASS
+10x,tj_shapes_10x,COUNT,2443020,2443020,PASS
+10x,tj_shapes_10x,FILTER,1475990,1475990,PASS
+100x,tj_shapes_100x,DOCUMENT_COUNT,25407408,25407408,PASS
+100x,tj_shapes_100x,COUNT,25407408,25407408,PASS
+100x,tj_shapes_100x,FILTER,15350296,15350296,PASS

@@ -1,0 +1,2073 @@
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+Elasticsearch connection failed!                                             
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> Test-NetConnection localhost -Port 9200                                                      
+                                                                             
+                                                                             
+ComputerName     : localhost                                                 
+RemoteAddress    : ::1
+RemotePort       : 9200
+InterfaceAlias   : Loopback Pseudo-Interface 1
+SourceAddress    : ::1
+TcpTestSucceeded : True
+
+
+
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+Elasticsearch connection failed!
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> Test-Path .\http_ca.crt
+True
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -c "from dotenv import load_dotenv; import os; load_dotenv(); print('URL:',os.getenv('ELASTICSEARCH_URL')); print('CA:',os.getenv('ELASTICSEARCH_CA_CERT')); print('API key tersedia:',bool(os.getenv('ELASTICSEARCH_API_KEY')))"
+URL: https://localhost:9200
+CA: /home/kipli/elasticsearch-config/http_ca.crt
+API key tersedia: True
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+Elasticsearch connection failed!
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+URL: https://localhost:9200
+CA file exists: True
+API key available: True
+
+Connection failed:
+BadRequestError
+BadRequestError(400, 'media_type_header_exception', 'Invalid media-type value on headers [Accept, Content-Type]', Accept version must be either version 8 or 7, but found 9. Accept=application/vnd.elasticsearch+json; compatible-with=9)
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -m pip show elasticsearch
+Name: elasticsearch
+Version: 9.5.1
+Summary: Python client for Elasticsearch
+Home-page: https://github.com/elastic/elasticsearch-py
+Author: 
+Author-email: Elastic Client Library Maintainers <client-libs@elastic.co>
+License-Expression: Apache-2.0
+Location: D:\Development\Languages\Python\Lib\site-packages
+Requires: anyio, elastic-transport, python-dateutil, sniffio, typing-extensions
+Required-by: 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -m pip uninstall elasticsearch -y
+Found existing installation: elasticsearch 9.5.1
+Uninstalling elasticsearch-9.5.1:
+  Successfully uninstalled elasticsearch-9.5.1
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -m pip install "elasticsearch==8.19.0"
+
+Collecting elasticsearch==8.19.0
+  Downloading elasticsearch-8.19.0-py3-none-any.whl.metadata (9.2 kB)
+Collecting elastic-transport<9,>=8.15.1 (from elasticsearch==8.19.0)
+  Downloading elastic_transport-8.19.1-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: python-dateutil in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from elasticsearch==8.19.0) (4.0.0)
+Requirement already satisfied: typing-extensions in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from elasticsearch==8.19.0) (4.16.0)
+Requirement already satisfied: urllib3<3,>=1.26.2 in d:\development\languages\python\lib\site-packages (from elastic-transport<9,>=8.15.1->elasticsearch==8.19.0) (2.8.0)
+Requirement already satisfied: certifi in d:\development\languages\python\lib\site-packages (from elastic-transport<9,>=8.15.1->elasticsearch==8.19.0) (2026.11.20)
+Requirement already satisfied: tzdata in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from python-dateutil->elasticsearch==8.19.0) (2026.6)
+Downloading elasticsearch-8.19.0-py3-none-any.whl (926 kB)
+   ━━━━━━━━━━━━━━ 926.9/926.9 kB 2.4 MB/s eta 0:00:00
+Downloading elastic_transport-8.19.1-py3-none-any.whl (65 kB)
+Installing collected packages: elastic-transport, elasticsearch
+  Attempting uninstall: elastic-transport
+    Found existing installation: elastic-transport 9.4.3
+    Uninstalling elastic-transport-9.4.3:
+      Successfully uninstalled elastic-transport-9.4.3
+Successfully installed elastic-transport-8.19.1 elasticsearch-8.19.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -c "import elasticsearch; print(elasticsearch.__version__)"
+(8, 19, 0)
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+URL: https://localhost:9200
+CA file exists: True
+API key available: True
+
+Elasticsearch connected successfully!
+Cluster: elasticsearch
+Version: 8.19.26
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+
+PS C:\Users\N7N0L\Documents\BIG DATA> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -m pip install elasticsearch==8.19.0 python-dotenvpython -m pip install elasticsearch==8.19.0 python-dotenv
+
+Usage:   
+  D:\Development\Languages\Python\python.exe -m pip install [options] <requirement specifier> [package-index-options] ...
+  D:\Development\Languages\Python\python.exe -m pip install [options] -r <requirements file> [package-index-options] ...
+  D:\Development\Languages\Python\python.exe -m pip install [options] [-e] <vcs project url> ...
+  D:\Development\Languages\Python\python.exe -m pip install [options] [-e] <local project path> ...
+  D:\Development\Languages\Python\python.exe -m pip install [options] <archive url/path> ...
+
+no such option: -m
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+Processing: agency.csv
+Index: tj_agency_clean
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 231, in <module>
+    if client.indices.exists(index=index_name):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\utils.py", line 452, in wrapped
+    return api(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\indices.py", line 1524, in exists
+    return self.perform_request(  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 422, in perform_request
+    return self._client.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 271, in perform_request
+    response = self._perform_request(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 351, in _perform_request
+    raise HTTP_EXCEPTIONS.get(meta.status, ApiError)(
+elasticsearch.AuthorizationException: AuthorizationException(403, 'None')
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch>  
+
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python test_elasticsearch.py
+URL: https://localhost:9200
+CA file exists: True
+API key available: True
+
+Elasticsearch connected successfully!
+Cluster: elasticsearch
+Version: 8.19.26
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+Processing: agency.csv
+Index: tj_agency_clean
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py:272: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  for success, item in streaming_bulk(
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 300, in <module>
+    client.indices.put_settings(
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\utils.py", line 452, in wrapped
+    return api(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\indices.py", line 3957, in put_settings
+    return self.perform_request(  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 422, in perform_request
+    return self._client.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 271, in perform_request
+    response = self._perform_request(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 351, in _perform_request
+    raise HTTP_EXCEPTIONS.get(meta.status, ApiError)(
+elasticsearch.AuthorizationException: AuthorizationException(403, 'security_exception', 'action [indices:admin/settings/update] is unauthorized for API key id [b9aEKqIB7HEZ_4r1m4s0] of user [elastic] on indices [tj_agency_clean], this action is granted by the index privileges [manage,all]')
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -c "from dotenv import load_dotenv; from elasticsearch import Elasticsearch; from pathlib import Path; import os; p=Path('.env'); load_dotenv(p); es=Elasticsearch(os.getenv('ELASTICSEARCH_URL'),api_key=os.getenv('ELASTICSEARCH_API_KEY'),ca_certs=os.getenv('ELASTICSEARCH_CA_CERT')); print('Document count:',es.count(index='tj_agency_clean')['count']); print('Index settings:',es.indices.get_settings(index='tj_agency_clean'))"
+Document count: 0
+Index settings: {'tj_agency_clean': {'settings': {'index': {'routing': {'allocation': {'include': {'_tier_preference': 'data_content'}}}, 'refresh_interval': '-1', 'number_of_shards': '1', 'provided_name': 'tj_agency_clean', 'creation_date': '1796009768224', 'number_of_replicas': '0', 'uuid': 'HiqsXGZORuq_GmDLH3cOxQ', 'version': {'created': '8537000'}}}}}
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python -m pip install elasticsearch==8.19.0 python-dotenv
+Requirement already satisfied: elasticsearch==8.19.0 in d:\development\languages\python\lib\site-packages (8.19.0)
+Requirement already satisfied: python-dotenv in d:\development\languages\python\lib\site-packages (1.2.4)
+Requirement already satisfied: elastic-transport<9,>=8.15.1 in d:\development\languages\python\lib\site-packages (from elasticsearch==8.19.0) (8.19.1)
+Requirement already satisfied: python-dateutil in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from elasticsearch==8.19.0) (4.0.0)
+Requirement already satisfied: typing-extensions in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from elasticsearch==8.19.0) (4.16.0)
+Requirement already satisfied: urllib3<3,>=1.26.2 in d:\development\languages\python\lib\site-packages (from elastic-transport<9,>=8.15.1->elasticsearch==8.19.0) (2.8.0)
+Requirement already satisfied: certifi in d:\development\languages\python\lib\site-packages (from elastic-transport<9,>=8.15.1->elasticsearch==8.19.0) (2026.11.20)
+Requirement already satisfied: tzdata in c:\users\n7n0l\appdata\roaming\python\python312\site-packages (from python-dateutil->elasticsearch==8.19.0) (2026.6)
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+RESUME: indeks sudah ada tetapi kosong. Melanjutkan ingestion.
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py:342: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  for success, item in streaming_bulk(
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 381, in <module>
+    client.indices.refresh(
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\utils.py", line 452, in wrapped
+    return api(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\indices.py", line 4255, in refresh
+    return self.perform_request(  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 422, in perform_request
+    return self._client.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 271, in perform_request
+    response = self._perform_request(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\_sync\client\_base.py", line 351, in _perform_request
+    raise HTTP_EXCEPTIONS.get(meta.status, ApiError)(
+elasticsearch.AuthorizationException: AuthorizationException(403, 'security_exception', 'action [indices:admin/refresh] is unauthorized for API key id [b9aEKqIB7HEZ_4r1m4s0] of user [elastic] on indices [tj_agency_clean], this action is granted by the index privileges [maintenance,manage,all]')
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+RESUME: indeks sudah ada tetapi kosong. Melanjutkan ingestion.
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py:342: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  for success, item in streaming_bulk(
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "agency",
+    "index": "tj_agency_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\agency.csv",
+    "file_size_mb": 0.0,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 0,
+    "ingestion_seconds": 0.11,
+    "status": "FAILED"
+}
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 429, in <module>
+    raise RuntimeError(
+RuntimeError: Ingestion gagal pada tj_agency_clean. Periksa error sebelum melanjutkan.
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+Index created successfully.
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py:342: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  for success, item in streaming_bulk(
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "agency",
+    "index": "tj_agency_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\agency.csv",
+    "file_size_mb": 0.0,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 0,
+    "ingestion_seconds": 0.09,
+    "status": "FAILED"
+}
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 429, in <module>
+    raise RuntimeError(
+RuntimeError: Ingestion gagal pada tj_agency_clean. Periksa error sebelum melanjutkan.
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> ^C
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 301, in <module>
+    raise RuntimeError(
+RuntimeError: Index tj_agency_clean sudah memiliki 1 dokumen. Proses dihentikan untuk mencegah duplikasi. Periksa dan bersihkan indeks sebelum mengulang.
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch>                                                             PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+SKIP: tj_agency_clean sudah memiliki 1 dokumen.
+
+----------------------------------------------------------------------
+Processing: calendar.csv
+Index: tj_calendar_clean
+Index created successfully.
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py:342: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  for success, item in streaming_bulk(
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "calendar",
+    "index": "tj_calendar_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\calendar.csv",
+    "file_size_mb": 0.0,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "ingestion_seconds": 0.088,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_attributes.csv
+Index: tj_fare_attributes_clean
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "fare_attributes",
+    "index": "tj_fare_attributes_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\fare_attributes.csv",
+    "file_size_mb": 0.0,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "ingestion_seconds": 0.096,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_rules.csv
+Index: tj_fare_rules_clean
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "fare_rules",
+    "index": "tj_fare_rules_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\fare_rules.csv",
+    "file_size_mb": 0.0,
+    "indexed_documents": 237,
+    "failed_documents": 0,
+    "actual_documents": 237,
+    "ingestion_seconds": 0.075,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: frequencies.csv
+Index: tj_frequencies_clean
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "frequencies",
+    "index": "tj_frequencies_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\frequencies.csv",
+    "file_size_mb": 0.02,
+    "indexed_documents": 747,
+    "failed_documents": 0,
+    "actual_documents": 747,
+    "ingestion_seconds": 0.173,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: routes.csv
+Index: tj_routes_clean
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "routes",
+    "index": "tj_routes_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\routes.csv",
+    "file_size_mb": 0.02,
+    "indexed_documents": 241,
+    "failed_documents": 0,
+    "actual_documents": 241,
+    "ingestion_seconds": 0.077,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: shapes.csv
+Index: tj_shapes_clean
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "shapes",
+    "index": "tj_shapes_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\shapes.csv",
+    "file_size_mb": 7.29,
+    "indexed_documents": 244302,
+    "failed_documents": 0,
+    "actual_documents": 244302,
+    "ingestion_seconds": 10.309,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stop_times.csv
+Index: tj_stop_times_clean
+Index created successfully.
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 172, in convert_value
+    return int(value)
+           ^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '0.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 342, in <module>
+    for success, item in streaming_bulk(
+                         ^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\helpers\actions.py", line 435, in streaming_bulk
+    for bulk_data, bulk_actions in _chunk_actions(
+                                   ^^^^^^^^^^^^^^^
+  File "D:\Development\Languages\Python\Lib\site-packages\elasticsearch\helpers\actions.py", line 234, in _chunk_actions
+    for action, data in actions:
+                        ^^^^^^^
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 209, in generate_actions
+    field: convert_value(field, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\ingest_elasticsearch.py", line 180, in convert_value
+    raise ValueError(
+ValueError: Konversi gagal pada kolom 'pickup_type', nilai '0.0': invalid literal for int() with base 10: '0.0'
+
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python ingest_elasticsearch.py
+======================================================================
+ELASTICSEARCH CONNECTION SUCCESS
+Cluster: elasticsearch
+Version: 8.19.26
+======================================================================
+
+======================================================================
+DATASET SCALE: CLEAN
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_clean
+Expected documents: 1
+File size: 0.00 MB
+SKIP: tj_agency_clean sudah lengkap (1 dokumen).
+
+----------------------------------------------------------------------
+Processing: calendar.csv
+Index: tj_calendar_clean
+Expected documents: 7
+File size: 0.00 MB
+SKIP: tj_calendar_clean sudah lengkap (7 dokumen).
+
+----------------------------------------------------------------------
+Processing: fare_attributes.csv
+Index: tj_fare_attributes_clean
+Expected documents: 7
+File size: 0.00 MB
+SKIP: tj_fare_attributes_clean sudah lengkap (7 dokumen).
+
+----------------------------------------------------------------------
+Processing: fare_rules.csv
+Index: tj_fare_rules_clean
+Expected documents: 237
+File size: 0.00 MB
+SKIP: tj_fare_rules_clean sudah lengkap (237 dokumen).
+
+----------------------------------------------------------------------
+Processing: frequencies.csv
+Index: tj_frequencies_clean
+Expected documents: 747
+File size: 0.02 MB
+SKIP: tj_frequencies_clean sudah lengkap (747 dokumen).
+
+----------------------------------------------------------------------
+Processing: routes.csv
+Index: tj_routes_clean
+Expected documents: 241
+File size: 0.02 MB
+SKIP: tj_routes_clean sudah lengkap (241 dokumen).
+
+----------------------------------------------------------------------
+Processing: shapes.csv
+Index: tj_shapes_clean
+Expected documents: 244,302
+File size: 7.29 MB
+SKIP: tj_shapes_clean sudah lengkap (244,302 dokumen).
+
+----------------------------------------------------------------------
+Processing: stop_times.csv
+Index: tj_stop_times_clean
+Expected documents: 25,688
+File size: 1.61 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "stop_times",
+    "index": "tj_stop_times_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\stop_times.csv",
+    "expected_documents": 25688,
+    "processed_documents": 25688,
+    "indexed_documents": 25688,
+    "failed_documents": 0,
+    "actual_documents": 25688,
+    "file_size_mb": 1.61,
+    "ingestion_seconds": 1.448,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stops.csv
+Index: tj_stops_clean
+Expected documents: 8,139
+File size: 0.52 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "stops",
+    "index": "tj_stops_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\stops.csv",
+    "expected_documents": 8139,
+    "processed_documents": 8139,
+    "indexed_documents": 8139,
+    "failed_documents": 0,
+    "actual_documents": 8139,
+    "file_size_mb": 0.52,
+    "ingestion_seconds": 0.423,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_deep_links.csv
+Index: tj_ticketing_deep_links_clean
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "ticketing_deep_links",
+    "index": "tj_ticketing_deep_links_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\ticketing_deep_links.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.04,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_identifiers.csv
+Index: tj_ticketing_identifiers_clean
+Expected documents: 876
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "ticketing_identifiers",
+    "index": "tj_ticketing_identifiers_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\ticketing_identifiers.csv",
+    "expected_documents": 876,
+    "processed_documents": 876,
+    "indexed_documents": 876,
+    "failed_documents": 0,
+    "actual_documents": 876,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.035,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: transfers.csv
+Index: tj_transfers_clean
+Expected documents: 14
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "transfers",
+    "index": "tj_transfers_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\transfers.csv",
+    "expected_documents": 14,
+    "processed_documents": 14,
+    "indexed_documents": 14,
+    "failed_documents": 0,
+    "actual_documents": 14,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.009,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: trips.csv
+Index: tj_trips_clean
+Expected documents: 694
+File size: 0.06 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "trips",
+    "index": "tj_trips_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\trips.csv",
+    "expected_documents": 694,
+    "processed_documents": 694,
+    "indexed_documents": 694,
+    "failed_documents": 0,
+    "actual_documents": 694,
+    "file_size_mb": 0.06,
+    "ingestion_seconds": 0.071,
+    "status": "SUCCESS"
+}
+
+======================================================================
+DATASET SCALE: 10X
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_10x
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "agency",
+    "index": "tj_agency_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\agency.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.043,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: calendar.csv
+Index: tj_calendar_10x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "calendar",
+    "index": "tj_calendar_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\calendar.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.008,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_attributes.csv
+Index: tj_fare_attributes_10x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "fare_attributes",
+    "index": "tj_fare_attributes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\fare_attributes.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.065,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_rules.csv
+Index: tj_fare_rules_10x
+Expected documents: 237
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "fare_rules",
+    "index": "tj_fare_rules_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\fare_rules.csv",
+    "expected_documents": 237,
+    "processed_documents": 237,
+    "indexed_documents": 237,
+    "failed_documents": 0,
+    "actual_documents": 237,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.015,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: frequencies.csv
+Index: tj_frequencies_10x
+Expected documents: 7,470
+File size: 0.28 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "frequencies",
+    "index": "tj_frequencies_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\frequencies.csv",
+    "expected_documents": 7470,
+    "processed_documents": 7470,
+    "indexed_documents": 7470,
+    "failed_documents": 0,
+    "actual_documents": 7470,
+    "file_size_mb": 0.28,
+    "ingestion_seconds": 0.292,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: routes.csv
+Index: tj_routes_10x
+Expected documents: 241
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "routes",
+    "index": "tj_routes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\routes.csv",
+    "expected_documents": 241,
+    "processed_documents": 241,
+    "indexed_documents": 241,
+    "failed_documents": 0,
+    "actual_documents": 241,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.048,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: shapes.csv
+Index: tj_shapes_10x
+Expected documents: 2,443,020
+File size: 87.79 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+Processed: 300,000 documents
+Processed: 400,000 documents
+Processed: 500,000 documents
+Processed: 600,000 documents
+Processed: 700,000 documents
+Processed: 800,000 documents
+Processed: 900,000 documents
+Processed: 1,000,000 documents
+Processed: 1,100,000 documents
+Processed: 1,200,000 documents
+Processed: 1,300,000 documents
+Processed: 1,400,000 documents
+Processed: 1,500,000 documents
+Processed: 1,600,000 documents
+Processed: 1,700,000 documents
+Processed: 1,800,000 documents
+Processed: 1,900,000 documents
+Processed: 2,000,000 documents
+Processed: 2,100,000 documents
+Processed: 2,200,000 documents
+Processed: 2,300,000 documents
+Processed: 2,400,000 documents
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "shapes",
+    "index": "tj_shapes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\shapes.csv",
+    "expected_documents": 2443020,
+    "processed_documents": 2443020,
+    "indexed_documents": 2443020,
+    "failed_documents": 0,
+    "actual_documents": 2443020,
+    "file_size_mb": 87.79,
+    "ingestion_seconds": 62.695,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stop_times.csv
+Index: tj_stop_times_10x
+Expected documents: 256,880
+File size: 17.66 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+
+Processing: trips.csv
+Index: tj_trips_clean
+Expected documents: 694
+File size: 0.06 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "clean",
+    "table": "trips",
+    "index": "tj_trips_clean",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\4_Clean\\gtfs_clean\\csv\\trips.csv",
+    "expected_documents": 694,
+    "processed_documents": 694,
+    "indexed_documents": 694,
+    "failed_documents": 0,
+    "actual_documents": 694,
+    "file_size_mb": 0.06,
+    "ingestion_seconds": 0.071,
+    "status": "SUCCESS"
+}
+
+======================================================================
+DATASET SCALE: 10X
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_10x
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "agency",
+    "index": "tj_agency_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\agency.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.043,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: calendar.csv
+Index: tj_calendar_10x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "calendar",
+    "index": "tj_calendar_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\calendar.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.008,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_attributes.csv
+Index: tj_fare_attributes_10x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "fare_attributes",
+    "index": "tj_fare_attributes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\fare_attributes.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.065,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_rules.csv
+Index: tj_fare_rules_10x
+Expected documents: 237
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "fare_rules",
+    "index": "tj_fare_rules_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\fare_rules.csv",
+    "expected_documents": 237,
+    "processed_documents": 237,
+    "indexed_documents": 237,
+    "failed_documents": 0,
+    "actual_documents": 237,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.015,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: frequencies.csv
+Index: tj_frequencies_10x
+Expected documents: 7,470
+File size: 0.28 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "frequencies",
+    "index": "tj_frequencies_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\frequencies.csv",
+    "expected_documents": 7470,
+    "processed_documents": 7470,
+    "indexed_documents": 7470,
+    "failed_documents": 0,
+    "actual_documents": 7470,
+    "file_size_mb": 0.28,
+    "ingestion_seconds": 0.292,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: routes.csv
+Index: tj_routes_10x
+Expected documents: 241
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "routes",
+    "index": "tj_routes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\routes.csv",
+    "expected_documents": 241,
+    "processed_documents": 241,
+    "indexed_documents": 241,
+    "failed_documents": 0,
+    "actual_documents": 241,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.048,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: shapes.csv
+Index: tj_shapes_10x
+Expected documents: 2,443,020
+File size: 87.79 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+Processed: 300,000 documents
+Processed: 400,000 documents
+Processed: 500,000 documents
+Processed: 600,000 documents
+Processed: 700,000 documents
+Processed: 800,000 documents
+Processed: 900,000 documents
+Processed: 1,000,000 documents
+Processed: 1,100,000 documents
+Processed: 1,200,000 documents
+Processed: 1,300,000 documents
+Processed: 1,400,000 documents
+Processed: 1,500,000 documents
+Processed: 1,600,000 documents
+Processed: 1,700,000 documents
+Processed: 1,800,000 documents
+Processed: 1,900,000 documents
+Processed: 2,000,000 documents
+Processed: 2,100,000 documents
+Processed: 2,200,000 documents
+Processed: 2,300,000 documents
+Processed: 2,400,000 documents
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "shapes",
+    "index": "tj_shapes_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\shapes.csv",
+    "expected_documents": 2443020,
+    "processed_documents": 2443020,
+    "indexed_documents": 2443020,
+    "failed_documents": 0,
+    "actual_documents": 2443020,
+    "file_size_mb": 87.79,
+    "ingestion_seconds": 62.695,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stop_times.csv
+Index: tj_stop_times_10x
+Expected documents: 256,880
+File size: 17.66 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "stop_times",
+    "index": "tj_stop_times_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\stop_times.csv",
+    "expected_documents": 256880,
+    "processed_documents": 256880,
+    "indexed_documents": 256880,
+    "failed_documents": 0,
+    "actual_documents": 256880,
+    "file_size_mb": 17.66,
+    "ingestion_seconds": 12.219,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stops.csv
+Index: tj_stops_10x
+Expected documents: 8,139
+File size: 0.52 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "stops",
+    "index": "tj_stops_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\stops.csv",
+    "expected_documents": 8139,
+    "processed_documents": 8139,
+    "indexed_documents": 8139,
+    "failed_documents": 0,
+    "actual_documents": 8139,
+    "file_size_mb": 0.52,
+    "ingestion_seconds": 0.563,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_deep_links.csv
+Index: tj_ticketing_deep_links_10x
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "ticketing_deep_links",
+    "index": "tj_ticketing_deep_links_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\ticketing_deep_links.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.044,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_identifiers.csv
+Index: tj_ticketing_identifiers_10x
+Expected documents: 876
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "ticketing_identifiers",
+    "index": "tj_ticketing_identifiers_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\ticketing_identifiers.csv",
+    "expected_documents": 876,
+    "processed_documents": 876,
+    "indexed_documents": 876,
+    "failed_documents": 0,
+    "actual_documents": 876,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.022,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: transfers.csv
+Index: tj_transfers_10x
+Expected documents: 14
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "transfers",
+    "index": "tj_transfers_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\transfers.csv",
+    "expected_documents": 14,
+    "processed_documents": 14,
+    "indexed_documents": 14,
+    "failed_documents": 0,
+    "actual_documents": 14,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.008,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: trips.csv
+Index: tj_trips_10x
+Expected documents: 6,940
+File size: 0.64 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "10x",
+    "table": "trips",
+    "index": "tj_trips_10x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\10x\\csv\\trips.csv",
+    "expected_documents": 6940,
+    "processed_documents": 6940,
+    "indexed_documents": 6940,
+    "failed_documents": 0,
+    "actual_documents": 6940,
+    "file_size_mb": 0.64,
+    "ingestion_seconds": 0.354,
+    "status": "SUCCESS"
+}
+
+======================================================================
+DATASET SCALE: 100X
+======================================================================
+
+----------------------------------------------------------------------
+Processing: agency.csv
+Index: tj_agency_100x
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "agency",
+    "index": "tj_agency_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\agency.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.04,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: calendar.csv
+Index: tj_calendar_100x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "calendar",
+    "index": "tj_calendar_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\calendar.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.006,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_attributes.csv
+Index: tj_fare_attributes_100x
+Expected documents: 7
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "fare_attributes",
+    "index": "tj_fare_attributes_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\fare_attributes.csv",
+    "expected_documents": 7,
+    "processed_documents": 7,
+    "indexed_documents": 7,
+    "failed_documents": 0,
+    "actual_documents": 7,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.074,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: fare_rules.csv
+Index: tj_fare_rules_100x
+Expected documents: 237
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "fare_rules",
+    "index": "tj_fare_rules_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\fare_rules.csv",
+    "expected_documents": 237,
+    "processed_documents": 237,
+    "indexed_documents": 237,
+    "failed_documents": 0,
+    "actual_documents": 237,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.012,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: frequencies.csv
+Index: tj_frequencies_100x
+Expected documents: 77,688
+File size: 3.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "frequencies",
+    "index": "tj_frequencies_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\frequencies.csv",
+    "expected_documents": 77688,
+    "processed_documents": 77688,
+    "indexed_documents": 77688,
+    "failed_documents": 0,
+    "actual_documents": 77688,
+    "file_size_mb": 3.02,
+    "ingestion_seconds": 2.182,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: routes.csv
+Index: tj_routes_100x
+Expected documents: 241
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "routes",
+    "index": "tj_routes_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\routes.csv",
+    "expected_documents": 241,
+    "processed_documents": 241,
+    "indexed_documents": 241,
+    "failed_documents": 0,
+    "actual_documents": 241,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.043,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: shapes.csv
+Index: tj_shapes_100x
+Expected documents: 25,407,408
+File size: 948.95 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+Processed: 300,000 documents
+Processed: 400,000 documents
+Processed: 500,000 documents
+Processed: 600,000 documents
+Processed: 700,000 documents
+Processed: 800,000 documents
+Processed: 900,000 documents
+Processed: 1,000,000 documents
+Processed: 1,100,000 documents
+Processed: 1,200,000 documents
+Processed: 1,300,000 documents
+Processed: 1,400,000 documents
+Processed: 1,500,000 documents
+Processed: 1,600,000 documents
+Processed: 1,700,000 documents
+Processed: 1,800,000 documents
+Processed: 1,900,000 documents
+Processed: 2,000,000 documents
+Processed: 2,100,000 documents
+Processed: 2,200,000 documents
+Processed: 2,300,000 documents
+Processed: 2,400,000 documents
+Processed: 2,500,000 documents
+Processed: 2,600,000 documents
+Processed: 2,700,000 documents
+Processed: 2,800,000 documents
+Processed: 2,900,000 documents
+Processed: 3,000,000 documents
+Processed: 3,100,000 documents
+Processed: 3,200,000 documents
+Processed: 3,300,000 documents
+Processed: 3,400,000 documents
+Processed: 3,500,000 documents
+Processed: 3,600,000 documents
+Processed: 3,700,000 documents
+Processed: 3,800,000 documents
+Processed: 3,900,000 documents
+Processed: 4,000,000 documents
+Processed: 4,100,000 documents
+Processed: 4,200,000 documents
+Processed: 4,300,000 documents
+Processed: 4,400,000 documents
+Processed: 4,500,000 documents
+Processed: 4,600,000 documents
+Processed: 4,700,000 documents
+Processed: 4,800,000 documents
+Processed: 4,900,000 documents
+Processed: 5,000,000 documents
+Processed: 5,100,000 documents
+Processed: 5,200,000 documents
+Processed: 5,300,000 documents
+Processed: 5,400,000 documents
+Processed: 5,500,000 documents
+Processed: 5,600,000 documents
+Processed: 5,700,000 documents
+Processed: 5,800,000 documents
+Processed: 5,900,000 documents
+Processed: 6,000,000 documents
+Processed: 6,100,000 documents
+Processed: 6,200,000 documents
+Processed: 6,300,000 documents
+Processed: 6,400,000 documents
+Processed: 6,500,000 documents
+Processed: 6,600,000 documents
+Processed: 6,700,000 documents
+Processed: 6,800,000 documents
+Processed: 6,900,000 documents
+Processed: 7,000,000 documents
+Processed: 7,100,000 documents
+Processed: 7,200,000 documents
+Processed: 7,300,000 documents
+Processed: 7,400,000 documents
+Processed: 7,500,000 documents
+Processed: 7,600,000 documents
+Processed: 7,700,000 documents
+Processed: 7,800,000 documents
+Processed: 7,900,000 documents
+Processed: 8,000,000 documents
+Processed: 8,100,000 documents
+Processed: 8,200,000 documents
+Processed: 8,300,000 documents
+Processed: 8,400,000 documents
+Processed: 8,500,000 documents
+Processed: 8,600,000 documents
+Processed: 8,700,000 documents
+Processed: 8,800,000 documents
+Processed: 8,900,000 documents
+Processed: 9,000,000 documents
+Processed: 9,100,000 documents
+Processed: 9,200,000 documents
+Processed: 9,300,000 documents
+Processed: 9,400,000 documents
+Processed: 9,500,000 documents
+Processed: 9,600,000 documents
+Processed: 9,700,000 documents
+Processed: 9,800,000 documents
+Processed: 9,900,000 documents
+Processed: 10,000,000 documents
+Processed: 10,100,000 documents
+Processed: 10,200,000 documents
+Processed: 10,300,000 documents
+Processed: 10,400,000 documents
+Processed: 10,500,000 documents
+Processed: 10,600,000 documents
+Processed: 10,700,000 documents
+Processed: 10,800,000 documents
+Processed: 10,900,000 documents
+Processed: 11,000,000 documents
+Processed: 11,100,000 documents
+Processed: 11,200,000 documents
+Processed: 11,300,000 documents
+Processed: 11,400,000 documents
+Processed: 11,500,000 documents
+Processed: 11,600,000 documents
+Processed: 11,700,000 documents
+Processed: 11,800,000 documents
+Processed: 11,900,000 documents
+Processed: 12,000,000 documents
+Processed: 12,100,000 documents
+Processed: 12,200,000 documents
+Processed: 12,300,000 documents
+Processed: 12,400,000 documents
+Processed: 12,500,000 documents
+Processed: 12,600,000 documents
+Processed: 12,700,000 documents
+Processed: 12,800,000 documents
+Processed: 12,900,000 documents
+Processed: 13,000,000 documents
+Processed: 13,100,000 documents
+Processed: 13,200,000 documents
+Processed: 13,300,000 documents
+Processed: 13,400,000 documents
+Processed: 13,500,000 documents
+Processed: 13,600,000 documents
+Processed: 13,700,000 documents
+Processed: 13,800,000 documents
+Processed: 13,900,000 documents
+Processed: 14,000,000 documents
+Processed: 14,100,000 documents
+Processed: 14,200,000 documents
+Processed: 14,300,000 documents
+Processed: 14,400,000 documents
+Processed: 14,500,000 documents
+Processed: 14,600,000 documents
+Processed: 14,700,000 documents
+Processed: 14,800,000 documents
+Processed: 14,900,000 documents
+Processed: 15,000,000 documents
+Processed: 15,100,000 documents
+Processed: 15,200,000 documents
+Processed: 15,300,000 documents
+Processed: 15,400,000 documents
+Processed: 15,500,000 documents
+Processed: 15,600,000 documents
+Processed: 15,700,000 documents
+Processed: 15,800,000 documents
+Processed: 15,900,000 documents
+Processed: 16,000,000 documents
+Processed: 16,100,000 documents
+Processed: 16,200,000 documents
+Processed: 16,300,000 documents
+Processed: 16,400,000 documents
+Processed: 16,500,000 documents
+Processed: 16,600,000 documents
+Processed: 16,700,000 documents
+Processed: 16,800,000 documents
+Processed: 16,900,000 documents
+Processed: 17,000,000 documents
+Processed: 17,100,000 documents
+Processed: 17,200,000 documents
+Processed: 17,300,000 documents
+Processed: 17,400,000 documents
+Processed: 17,500,000 documents
+Processed: 17,600,000 documents
+Processed: 17,700,000 documents
+Processed: 17,800,000 documents
+Processed: 17,900,000 documents
+Processed: 18,000,000 documents
+Processed: 18,100,000 documents
+Processed: 18,200,000 documents
+Processed: 18,300,000 documents
+Processed: 18,400,000 documents
+Processed: 18,500,000 documents
+Processed: 18,600,000 documents
+Processed: 18,700,000 documents
+Processed: 18,800,000 documents
+Processed: 18,900,000 documents
+Processed: 19,000,000 documents
+Processed: 19,100,000 documents
+Processed: 19,200,000 documents
+Processed: 19,300,000 documents
+Processed: 19,400,000 documents
+Processed: 19,500,000 documents
+Processed: 19,600,000 documents
+Processed: 19,700,000 documents
+Processed: 19,800,000 documents
+Processed: 19,900,000 documents
+Processed: 20,000,000 documents
+Processed: 20,100,000 documents
+Processed: 20,200,000 documents
+Processed: 20,300,000 documents
+Processed: 20,400,000 documents
+Processed: 20,500,000 documents
+Processed: 20,600,000 documents
+Processed: 20,700,000 documents
+Processed: 20,800,000 documents
+Processed: 20,900,000 documents
+Processed: 21,000,000 documents
+Processed: 21,100,000 documents
+Processed: 21,200,000 documents
+Processed: 21,300,000 documents
+Processed: 21,400,000 documents
+Processed: 21,500,000 documents
+Processed: 21,600,000 documents
+Processed: 21,700,000 documents
+Processed: 21,800,000 documents
+Processed: 21,900,000 documents
+Processed: 22,000,000 documents
+Processed: 22,100,000 documents
+Processed: 22,200,000 documents
+Processed: 22,300,000 documents
+Processed: 22,400,000 documents
+Processed: 22,500,000 documents
+Processed: 22,600,000 documents
+Processed: 22,700,000 documents
+Processed: 22,800,000 documents
+Processed: 22,900,000 documents
+Processed: 23,000,000 documents
+Processed: 23,100,000 documents
+Processed: 23,200,000 documents
+Processed: 23,300,000 documents
+Processed: 23,400,000 documents
+Processed: 23,500,000 documents
+Processed: 23,600,000 documents
+Processed: 23,700,000 documents
+Processed: 23,800,000 documents
+Processed: 23,900,000 documents
+Processed: 24,000,000 documents
+Processed: 24,100,000 documents
+Processed: 24,200,000 documents
+Processed: 24,300,000 documents
+Processed: 24,400,000 documents
+Processed: 24,500,000 documents
+Processed: 24,600,000 documents
+Processed: 24,700,000 documents
+Processed: 24,800,000 documents
+Processed: 24,900,000 documents
+Processed: 25,000,000 documents
+Processed: 25,100,000 documents
+Processed: 25,200,000 documents
+Processed: 25,300,000 documents
+Processed: 25,400,000 documents
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "shapes",
+    "index": "tj_shapes_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\shapes.csv",
+    "expected_documents": 25407408,
+    "processed_documents": 25407408,
+    "indexed_documents": 25407408,
+    "failed_documents": 0,
+    "actual_documents": 25407408,
+    "file_size_mb": 948.95,
+    "ingestion_seconds": 977.813,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stop_times.csv
+Index: tj_stop_times_100x
+Expected documents: 2,671,552
+File size: 187.41 MB
+Index created successfully.
+Processed: 100,000 documents
+Processed: 200,000 documents
+Processed: 300,000 documents
+Processed: 400,000 documents
+Processed: 500,000 documents
+Processed: 600,000 documents
+Processed: 700,000 documents
+Processed: 800,000 documents
+Processed: 900,000 documents
+Processed: 1,000,000 documents
+Processed: 1,100,000 documents
+Processed: 1,200,000 documents
+Processed: 1,300,000 documents
+Processed: 1,400,000 documents
+Processed: 1,500,000 documents
+Processed: 1,600,000 documents
+Processed: 1,700,000 documents
+Processed: 1,800,000 documents
+Processed: 1,900,000 documents
+Processed: 2,000,000 documents
+Processed: 2,100,000 documents
+Processed: 2,200,000 documents
+Processed: 2,300,000 documents
+Processed: 2,400,000 documents
+Processed: 2,500,000 documents
+Processed: 2,600,000 documents
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "stop_times",
+    "index": "tj_stop_times_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\stop_times.csv",
+    "expected_documents": 2671552,
+    "processed_documents": 2671552,
+    "indexed_documents": 2671552,
+    "failed_documents": 0,
+    "actual_documents": 2671552,
+    "file_size_mb": 187.41,
+    "ingestion_seconds": 170.128,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: stops.csv
+Index: tj_stops_100x
+Expected documents: 8,139
+File size: 0.52 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "stops",
+    "index": "tj_stops_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\stops.csv",
+    "expected_documents": 8139,
+    "processed_documents": 8139,
+    "indexed_documents": 8139,
+    "failed_documents": 0,
+    "actual_documents": 8139,
+    "file_size_mb": 0.52,
+    "ingestion_seconds": 1.165,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_deep_links.csv
+Index: tj_ticketing_deep_links_100x
+Expected documents: 1
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "ticketing_deep_links",
+    "index": "tj_ticketing_deep_links_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\ticketing_deep_links.csv",
+    "expected_documents": 1,
+    "processed_documents": 1,
+    "indexed_documents": 1,
+    "failed_documents": 0,
+    "actual_documents": 1,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.038,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: ticketing_identifiers.csv
+Index: tj_ticketing_identifiers_100x
+Expected documents: 876
+File size: 0.02 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "ticketing_identifiers",
+    "index": "tj_ticketing_identifiers_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\ticketing_identifiers.csv",
+    "expected_documents": 876,
+    "processed_documents": 876,
+    "indexed_documents": 876,
+    "failed_documents": 0,
+    "actual_documents": 876,
+    "file_size_mb": 0.02,
+    "ingestion_seconds": 0.029,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: transfers.csv
+Index: tj_transfers_100x
+Expected documents: 14
+File size: 0.00 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "transfers",
+    "index": "tj_transfers_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\transfers.csv",
+    "expected_documents": 14,
+    "processed_documents": 14,
+    "indexed_documents": 14,
+    "failed_documents": 0,
+    "actual_documents": 14,
+    "file_size_mb": 0.0,
+    "ingestion_seconds": 0.005,
+    "status": "SUCCESS"
+}
+
+----------------------------------------------------------------------
+Processing: trips.csv
+Index: tj_trips_100x
+Expected documents: 72,176
+File size: 6.82 MB
+Index created successfully.
+
+INGESTION RESULT
+{
+    "scale": "100x",
+    "table": "trips",
+    "index": "tj_trips_100x",
+    "file": "C:\\Users\\N7N0L\\Documents\\BIG DATA\\Data\\5_Expansion\\100x\\csv\\trips.csv",
+    "expected_documents": 72176,
+    "processed_documents": 72176,
+    "indexed_documents": 72176,
+    "failed_documents": 0,
+    "actual_documents": 72176,
+    "file_size_mb": 6.82,
+    "ingestion_seconds": 4.222,
+    "status": "SUCCESS"
+}
+
+======================================================================
+ELASTICSEARCH INGESTION SUMMARY
+======================================================================
+Total CSV: 39
+Newly ingested: 32
+Previously validated: 7
+Failed: 0
+Total execution time: 1289.664 seconds
+
+INDEX DETAILS
+tj_agency_clean                                  1 documents  SKIPPED_VALIDATED
+tj_calendar_clean                                7 documents  SKIPPED_VALIDATED
+tj_fare_attributes_clean                         7 documents  SKIPPED_VALIDATED
+tj_fare_rules_clean                            237 documents  SKIPPED_VALIDATED
+tj_frequencies_clean                           747 documents  SKIPPED_VALIDATED
+tj_routes_clean                                241 documents  SKIPPED_VALIDATED
+tj_shapes_clean                            244,302 documents  SKIPPED_VALIDATED
+tj_stop_times_clean                         25,688 documents  SUCCESS
+tj_stops_clean                               8,139 documents  SUCCESS
+tj_ticketing_deep_links_clean                    1 documents  SUCCESS
+tj_ticketing_identifiers_clean                 876 documents  SUCCESS
+tj_transfers_clean                              14 documents  SUCCESS
+tj_trips_clean                                 694 documents  SUCCESS
+tj_agency_10x                                    1 documents  SUCCESS
+tj_calendar_10x                                  7 documents  SUCCESS
+tj_fare_attributes_10x                           7 documents  SUCCESS
+tj_fare_rules_10x                              237 documents  SUCCESS
+tj_frequencies_10x                           7,470 documents  SUCCESS
+tj_routes_10x                                  241 documents  SUCCESS
+tj_shapes_10x                            2,443,020 documents  SUCCESS
+tj_stop_times_10x                          256,880 documents  SUCCESS
+tj_stops_10x                                 8,139 documents  SUCCESS
+tj_ticketing_deep_links_10x                      1 documents  SUCCESS
+tj_ticketing_identifiers_10x                   876 documents  SUCCESS
+tj_transfers_10x                                14 documents  SUCCESS
+tj_trips_10x                                 6,940 documents  SUCCESS
+tj_agency_100x                                   1 documents  SUCCESS
+tj_calendar_100x                                 7 documents  SUCCESS
+tj_fare_attributes_100x                          7 documents  SUCCESS
+tj_fare_rules_100x                             237 documents  SUCCESS
+tj_frequencies_100x                         77,688 documents  SUCCESS
+tj_routes_100x                                 241 documents  SUCCESS
+tj_shapes_100x                          25,407,408 documents  SUCCESS
+tj_stop_times_100x                       2,671,552 documents  SUCCESS
+tj_stops_100x                                8,139 documents  SUCCESS
+tj_ticketing_deep_links_100x                     1 documents  SUCCESS
+tj_ticketing_identifiers_100x                  876 documents  SUCCESS
+tj_transfers_100x                               14 documents  SUCCESS
+tj_trips_100x                               72,176 documents  SUCCESS
+
+Report saved to:
+C:\Users\N7N0L\Documents\BIG DATA\Database\Elasticsearch\ingestion_report_20261130_111206.json
+
+ALL 39 CSV FILES VALIDATED SUCCESSFULLY.
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python validate_groupby.py
+
+Dataset: CLEAN
+PostgreSQL : 694
+Elasticsearch: 694
+Status     : COCOK
+
+Dataset: 10X
+PostgreSQL : 6,940
+Elasticsearch: 6,940
+Status     : COCOK
+
+Dataset: 100X
+PostgreSQL : 72,176
+Elasticsearch: 72,176
+Status     : COCOK
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python validate_elasticsearch.py
+=================================================================
+ELASTICSEARCH DATA VALIDATION
+=================================================================
+
+DATASET: CLEAN
+INDEX  : tj_shapes_clean
+-----------------------------------------------------------------
+DOCUMENT_COUNT
+  PostgreSQL    : 244,302
+  Elasticsearch : 244,302
+  Status        : PASS
+COUNT
+  PostgreSQL    : 244,302
+  Elasticsearch : 244,302
+  Status        : PASS
+FILTER
+  PostgreSQL    : 147,599
+  Elasticsearch : 147,599
+  Status        : PASS
+
+DATASET: 10X
+INDEX  : tj_shapes_10x
+-----------------------------------------------------------------
+DOCUMENT_COUNT
+  PostgreSQL    : 2,443,020
+  Elasticsearch : 2,443,020
+  Status        : PASS
+COUNT
+  PostgreSQL    : 2,443,020
+  Elasticsearch : 2,443,020
+  Status        : PASS
+FILTER
+  PostgreSQL    : 1,475,990
+  Elasticsearch : 1,475,990
+  Status        : PASS
+
+DATASET: 100X
+INDEX  : tj_shapes_100x
+-----------------------------------------------------------------
+DOCUMENT_COUNT
+  PostgreSQL    : 25,407,408
+  Elasticsearch : 25,407,408
+  Status        : PASS
+COUNT
+  PostgreSQL    : 25,407,408
+  Elasticsearch : 25,407,408
+  Status        : PASS
+FILTER
+  PostgreSQL    : 15,350,296
+  Elasticsearch : 15,350,296
+  Status        : PASS
+
+=================================================================
+VALIDATION SUMMARY
+=================================================================
+Total Tests : 9
+Passed      : 9
+Failed      : 0
+FINAL STATUS: ALL VALIDATIONS PASSED
+
+CSV Report  : validation_report_20261130_112209.csv
+JSON Report : validation_report_20261130_112209.json
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> cd "C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch"
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> python benchmark_elasticsearch.py
+===========================================================================
+ELASTICSEARCH QUERY BENCHMARK
+===========================================================================
+Warm-up repetitions : 1
+Measured repetitions: 6
+Composite page size : 1000
+
+===========================================================================
+DATASET: CLEAN
+INDEX  : tj_shapes_clean
+===========================================================================
+
+Query: COUNT
+Warm-up 1: completed
+Run 1/6 | Result: 244,302 | Client: 0.041933 s | Server: 0 ms
+Run 2/6 | Result: 244,302 | Client: 0.044750 s | Server: 0 ms
+Run 3/6 | Result: 244,302 | Client: 0.043857 s | Server: 0 ms
+Run 4/6 | Result: 244,302 | Client: 0.044076 s | Server: 0 ms
+Run 5/6 | Result: 244,302 | Client: 0.044572 s | Server: 0 ms
+Run 6/6 | Result: 244,302 | Client: 0.044078 s | Server: 0 ms
+
+Query: FILTER
+Warm-up 1: completed
+Run 1/6 | Result: 147,599 | Client: 0.044345 s | Server: 0 ms
+Run 2/6 | Result: 147,599 | Client: 0.044808 s | Server: 0 ms
+Run 3/6 | Result: 147,599 | Client: 0.043659 s | Server: 0 ms
+Run 4/6 | Result: 147,599 | Client: 0.044445 s | Server: 0 ms
+Run 5/6 | Result: 147,599 | Client: 0.043934 s | Server: 0 ms
+Run 6/6 | Result: 147,599 | Client: 0.044226 s | Server: 0 ms
+
+Query: GROUP_BY
+C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch\benchmark_elasticsearch.py:108: DeprecationWarning: Passing transport options in the API method is deprecated. Use 'Elasticsearch.options()' instead.
+  response = client.search(
+Warm-up 1: completed
+Run 1/6 | Result: 694 | Client: 0.090763 s | Server: 5 ms
+Run 2/6 | Result: 694 | Client: 0.090206 s | Server: 3 ms
+Run 3/6 | Result: 694 | Client: 0.093820 s | Server: 5 ms
+Run 4/6 | Result: 694 | Client: 0.095934 s | Server: 6 ms
+Run 5/6 | Result: 694 | Client: 0.090561 s | Server: 3 ms
+Run 6/6 | Result: 694 | Client: 0.088374 s | Server: 2 ms
+
+===========================================================================
+DATASET: 10X
+INDEX  : tj_shapes_10x
+===========================================================================
+
+Query: COUNT
+Warm-up 1: completed
+Run 1/6 | Result: 2,443,020 | Client: 0.047765 s | Server: 0 ms
+Run 2/6 | Result: 2,443,020 | Client: 0.044645 s | Server: 0 ms
+Run 3/6 | Result: 2,443,020 | Client: 0.043918 s | Server: 0 ms
+Run 4/6 | Result: 2,443,020 | Client: 0.044165 s | Server: 0 ms
+Run 5/6 | Result: 2,443,020 | Client: 0.046286 s | Server: 0 ms
+Run 6/6 | Result: 2,443,020 | Client: 0.043715 s | Server: 0 ms
+
+Query: FILTER
+Warm-up 1: completed
+Run 1/6 | Result: 1,475,990 | Client: 0.047755 s | Server: 0 ms
+Run 2/6 | Result: 1,475,990 | Client: 0.042318 s | Server: 0 ms
+Run 3/6 | Result: 1,475,990 | Client: 0.044465 s | Server: 0 ms
+Run 4/6 | Result: 1,475,990 | Client: 0.043934 s | Server: 0 ms
+Run 5/6 | Result: 1,475,990 | Client: 0.044472 s | Server: 0 ms
+Run 6/6 | Result: 1,475,990 | Client: 0.043990 s | Server: 0 ms
+
+Query: GROUP_BY
+Warm-up 1: completed
+Run 1/6 | Result: 6,940 | Client: 0.363271 s | Server: 18 ms
+Run 2/6 | Result: 6,940 | Client: 0.384653 s | Server: 21 ms
+Run 3/6 | Result: 6,940 | Client: 0.376801 s | Server: 23 ms
+Run 4/6 | Result: 6,940 | Client: 0.394507 s | Server: 24 ms
+Run 5/6 | Result: 6,940 | Client: 0.394921 s | Server: 20 ms
+Run 6/6 | Result: 6,940 | Client: 0.385541 s | Server: 19 ms
+
+===========================================================================
+DATASET: 100X
+INDEX  : tj_shapes_100x
+===========================================================================
+
+Query: COUNT
+Warm-up 1: completed
+Run 1/6 | Result: 25,407,408 | Client: 0.043961 s | Server: 0 ms
+Run 2/6 | Result: 25,407,408 | Client: 0.044366 s | Server: 0 ms
+Run 3/6 | Result: 25,407,408 | Client: 0.002972 s | Server: 0 ms
+Run 4/6 | Result: 25,407,408 | Client: 0.049713 s | Server: 0 ms
+Run 5/6 | Result: 25,407,408 | Client: 0.043606 s | Server: 0 ms
+Run 6/6 | Result: 25,407,408 | Client: 0.043790 s | Server: 0 ms
+
+Query: FILTER
+Warm-up 1: completed
+Run 1/6 | Result: 15,350,296 | Client: 0.046654 s | Server: 0 ms
+Run 2/6 | Result: 15,350,296 | Client: 0.042878 s | Server: 0 ms
+Run 3/6 | Result: 15,350,296 | Client: 0.045370 s | Server: 0 ms
+Run 4/6 | Result: 15,350,296 | Client: 0.044001 s | Server: 0 ms
+Run 5/6 | Result: 15,350,296 | Client: 0.042531 s | Server: 0 ms
+Run 6/6 | Result: 15,350,296 | Client: 0.045321 s | Server: 0 ms
+
+Query: GROUP_BY
+Warm-up 1: completed
+Run 1/6 | Result: 72,176 | Client: 3.504437 s | Server: 165 ms
+Run 2/6 | Result: 72,176 | Client: 3.566261 s | Server: 201 ms
+Run 3/6 | Result: 72,176 | Client: 3.552153 s | Server: 155 ms
+Run 4/6 | Result: 72,176 | Client: 3.487880 s | Server: 146 ms
+Run 5/6 | Result: 72,176 | Client: 3.580633 s | Server: 127 ms
+Run 6/6 | Result: 72,176 | Client: 3.531389 s | Server: 133 ms
+
+===========================================================================
+BENCHMARK SUMMARY
+===========================================================================
+Clean  | COUNT    | Mean: 0.043878 s | Server: 0.000 ms
+Clean  | FILTER   | Mean: 0.044236 s | Server: 0.000 ms
+Clean  | GROUP_BY | Mean: 0.091610 s | Server: 4.000 ms
+10x    | COUNT    | Mean: 0.045082 s | Server: 0.000 ms
+10x    | FILTER   | Mean: 0.044489 s | Server: 0.000 ms
+10x    | GROUP_BY | Mean: 0.383282 s | Server: 20.833 ms
+100x   | COUNT    | Mean: 0.038068 s | Server: 0.000 ms
+100x   | FILTER   | Mean: 0.044459 s | Server: 0.000 ms
+100x   | GROUP_BY | Mean: 3.537126 s | Server: 154.500 ms
+
+===========================================================================
+BENCHMARK COMPLETED
+===========================================================================
+Total measurements: 54
+Raw results       : benchmark_raw_20261130_112431.csv
+Summary results   : benchmark_summary_20261130_112431.csv
+JSON report       : benchmark_report_20261130_112431.json
+PS C:\Users\N7N0L\Documents\BIG DATA\database\Elasticsearch> 

@@ -1,0 +1,462 @@
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo apt-get update
+sudo apt-get install -y wget apt-transport-https gnupg
+[sudo] password for kipli: 
+Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease 
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1244 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1241 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+Fetched 4485 kB in 5s (904 kB/s)                          
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+wget is already the newest version (1.21.4-1ubuntu4.5).
+gnupg is already the newest version (2.4.4-2ubuntu17.6).
+gnupg set to manually installed.
+The following NEW packages will be installed:
+  apt-transport-https
+0 upgraded, 1 newly installed, 0 to remove and 11 not upgraded.
+Need to get 26.2 kB of archives.
+After this operation, 36.9 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 apt-transport-https all 2.8.4ubuntu0.1 [26.2 kB]
+Fetched 26.2 kB in 1s (30.9 kB/s)             
+Selecting previously unselected package apt-transport-https.
+(Reading database ... 52954 files and directories currently installed.)
+Preparing to unpack .../apt-transport-https_2.8.4ubuntu0.1_all.deb ...
+Unpacking apt-transport-https (2.8.4ubuntu0.1) ...
+Setting up apt-transport-https (2.8.4ubuntu0.1) ...
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo apt-get update
+sudo apt-get install -y elasticsearch
+[sudo] password for kipli: 
+Sorry, try again.
+[sudo] password for kipli: 
+Hit:1 https://artifacts.elastic.co/packages/8.x/apt stable InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease                                                 
+Hit:3 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  elasticsearch
+0 upgraded, 1 newly installed, 0 to remove and 11 not upgraded.
+Need to get 678 MB of archives.
+After this operation, 1305 MB of additional disk space will be used.
+Get:1 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 elasticsearch amd64 8.19.26 [678 MB]
+Fetched 677 MB in 4min 8s (2730 kB/s)                                                                                          
+Selecting previously unselected package elasticsearch.
+(Reading database ... 52958 files and directories currently installed.)
+Preparing to unpack .../elasticsearch_8.19.26_amd64.deb ...
+Creating elasticsearch group... OK
+Creating elasticsearch user... OK
+Unpacking elasticsearch (8.19.26) ...
+Setting up elasticsearch (8.19.26) ...
+--------------------------- Security autoconfiguration information ------------------------------
+
+Authentication and authorization are enabled.
+TLS for the transport and HTTP layers is enabled and configured.
+
+The generated password for the elastic built-in superuser is : pV5Lq2bso+DzIoG+2V9J
+
+If this node should join an existing cluster, you can reconfigure this with
+'/usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token <token-here>'
+after creating an enrollment token on your existing cluster.
+
+You can complete the following actions at any time:
+
+Reset the password of the elastic built-in superuser with 
+'/usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic'.
+
+Generate an enrollment token for Kibana instances with 
+ '/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana'.
+
+Generate an enrollment token for Elasticsearch nodes with 
+'/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node'.
+
+-------------------------------------------------------------------------------------------------
+### NOT starting on installation, please execute the following statements to configure elasticsearch service to start automatically using systemd
+ sudo systemctl daemon-reload
+ sudo systemctl enable elasticsearch.service
+### You can start elasticsearch service by executing
+ sudo systemctl start elasticsearch.service
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | \
+sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
+File '/usr/share/keyrings/elasticsearch-keyring.gpg' exists. Overwrite? (y/N) y
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | \
+sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo apt-get update
+sudo apt-get install -y wget apt-transport-https gnupg
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease    
+Hit:2 https://artifacts.elastic.co/packages/8.x/apt stable InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+wget is already the newest version (1.21.4-1ubuntu4.5).
+apt-transport-https is already the newest version (2.8.4ubuntu0.1).
+gnupg is already the newest version (2.4.4-2ubuntu17.6).
+0 upgraded, 0 newly installed, 0 to remove and 11 not upgraded.
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo systemctl daemon-reload
+sudo systemctl enable elasticsearch
+sudo systemctl start elasticsearch
+Created symlink /etc/systemd/system/multi-user.target.wants/elasticsearch.service → /usr/lib/systemd/system/elasticsearch.service.
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo systemctl status elasticsearch
+● elasticsearch.service - Elasticsearch
+     Loaded: loaded (/usr/lib/systemd/system/elasticsearch.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 09:45:28 WIB; 11s ago
+       Docs: https://www.elastic.co
+   Main PID: 2798 (java)
+      Tasks: 150 (limit: 9295)
+     Memory: 4.6G (peak: 4.6G)
+        CPU: 1min 58.735s
+     CGroup: /system.slice/elasticsearch.service
+             ├─2798 /usr/share/elasticsearch/jdk/bin/java -Xms4m -Xmx64m -XX:+UseSerialGC -Dcli.name=server -Dcli.script=/usr/s>
+             ├─2889 /usr/share/elasticsearch/jdk/bin/java -Des.networkaddress.cache.ttl=60 -Des.networkaddress.cache.negative.t>
+             └─2938 /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller
+
+Nov 30 09:44:51 Jay systemd[1]: Starting elasticsearch.service - Elasticsearch...
+Nov 30 09:45:28 Jay systemd[1]: Started elasticsearch.service - Elasticsearch.
+...skipping...
+● elasticsearch.service - Elasticsearch
+     Loaded: loaded (/usr/lib/systemd/system/elasticsearch.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 09:45:28 WIB; 11s ago
+       Docs: https://www.elastic.co
+   Main PID: 2798 (java)
+      Tasks: 150 (limit: 9295)
+     Memory: 4.6G (peak: 4.6G)
+        CPU: 1min 58.735s
+     CGroup: /system.slice/elasticsearch.service
+             ├─2798 /usr/share/elasticsearch/jdk/bin/java -Xms4m -Xmx64m -XX:+UseSerialGC -Dcli.name=server -Dcli.script=/usr/s>
+             ├─2889 /usr/share/elasticsearch/jdk/bin/java -Des.networkaddress.cache.ttl=60 -Des.networkaddress.cache.negative.t>
+             └─2938 /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller
+
+Nov 30 09:44:51 Jay systemd[1]: Starting elasticsearch.service - Elasticsearch...
+Nov 30 09:45:28 Jay systemd[1]: Started elasticsearch.service - Elasticsearch.
+~
+~
+~
+~
+~
+~
+~
+~
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo journalctl -u elasticsearch -n 50 --no-pager
+Nov 30 09:44:51 Jay systemd[1]: Starting elasticsearch.service - Elasticsearch...
+Nov 30 09:45:28 Jay systemd[1]: Started elasticsearch.service - Elasticsearch.
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ sudo ss -lntp | grep 9200
+LISTEN 0      4096                    *:9200            *:*    users:(("java",pid=2889,fd=596))      
+
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ umask 077
+                                                 umask 077
+curl --cacert ~/elasticsearch-config/http_ca.crt \
+curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \ps://localhost:9200/_security/api_key" \
+-X POST "https://localhost:9200/_security/api_key" \
+-H "Content-Type: application/json" \
+-d '{me": "transjakarta-benchmark-v2",
+  "name": "transjakarta-benchmark-v2",
+  "role_descriptors": { {
+    "benchmark_writer": {r", "manage_index_templates"],
+      "cluster": ["monitor", "manage_index_templates"],
+      "indices": [
+        { "names": ["tj_shapes_*"],
+          "names": ["tj_shapes_*"],
+          "privileges": [",
+            "create_index",
+            "write",
+            "read",ndex_metadata"
+            "view_index_metadata"
+          ]
+        }
+      ]
+    }
+  }> ~/elasticsearch-config/api_key_response.json
+}' > ~/elasticsearch-config/api_key_response.json
+Enter host password for user 'elastic':
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   554  100   172  100   382    345    766 --:--:-- --:--:-- --:--:--  1112
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ touch .env
+chmod 600 .env
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ ls -lh ~/elasticsearch-config/
+total 8.0K
+-rw------- 1 kipli kipli  172 Nov 30 09:51 api_key_response.json
+-rw------- 1 kipli kipli 1.9K Nov 30 09:50 http_ca.crt
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ python3 -c "import json,os; d=json.load(open(os.path.expanduser('~/elasticsearch-config/api_key_response.json'))); print('Name:',d['name']); print('ID:',d['id']); print('API key tersedia:',bool(d.get('encoded')))"
+Name: transjakarta-benchmark-v2
+ID: bdZdKqIB7HEZ_4r1CItJ
+API key tersedia: True
+
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-H "Authorization: ApiKey $(python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/elasticsearch-config/api_key_response.json')))['encoded'])")" \
+https://localhost:9200
+{
+  "name" : "Jay",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "3JeMRSbuR8OMtlKQXBkvkw",
+  "version" : {
+    "number" : "8.19.26",
+    "build_flavor" : "default",
+    "build_type" : "deb",
+    "build_hash" : "c4a373185f14fffc55d2c04c3def6368addab03b",
+    "build_date" : "2026-11-19T05:07:06.704032607Z",
+    "build_snapshot" : false,
+    "lucene_version" : "9.12.2",
+    "minimum_wire_compatibility_version" : "7.17.0",
+    "minimum_index_compatibility_version" : "7.0.0"
+  },
+  "tagline" : "You Know, for Search"
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ cd "/mnt/c/Users/N7N0L/Documents/BIG DATA"
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ python3 -m venv .venv
+source .venv/bin/activate
+(.venv) kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ pip install elasticsearch pandas python-dotenv pyarrow psutil
+Collecting elasticsearch
+  Downloading elasticsearch-9.5.1-py3-none-any.whl.metadata (9.0 kB)
+Collecting pandas
+  Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting python-dotenv
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting psutil
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting anyio (from elasticsearch)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting elastic-transport<10,>=9.4.1 (from elasticsearch)
+  Downloading elastic_transport-9.4.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting python-dateutil (from elasticsearch)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting sniffio (from elasticsearch)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting typing-extensions (from elasticsearch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting numpy>=2.0.2 (from pandas)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting urllib3<3,>=2 (from elastic-transport<10,>=9.4.1->elasticsearch)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi (from elastic-transport<10,>=9.4.1->elasticsearch)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting tzdata (from python-dateutil->elasticsearch)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting idna>=2.8 (from anyio->elasticsearch)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Downloading elasticsearch-9.5.1-py3-none-any.whl (1.0 MB)
+   ━━━━━━━━━ 1.0/1.0   2.0 MB/s eta 0:00:00
+             MB                            
+Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━━━━━━━╺ 10.9/12.0 1.2 MB/s eta 0:00:01
+             MB     
+   ━━ 1… 1… eta 0:0…
+      MB M…         
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━ 5… 3… eta 0:0…
+      MB M…         
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+   ━━ 1… 2… eta 0:0…
+      kB M…         
+Downloading elastic_transport-9.4.3-py3-none-any.whl (68 kB)
+   ━━ 6… 2… eta 0:0…
+      kB M…         
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━ 1… 3… eta 0:0…
+      MB M…         
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━ 9… 6… eta 0:0…
+      kB M…         
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━ 1… 2… eta 0:0…
+      kB M…         
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━ 4… 2… eta 0:0…
+      kB M…         
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━ 6… 3… eta 0:0…
+      kB M…         
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━ 1… 2… eta 0:0…
+      kB M…         
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━ 1… 2… eta 0:0…
+      kB M…         
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━ 3… 3… eta 0:0…
+      kB M…         
+Installing collected packages: urllib3, tzdata, typing-extensions, sniffio, python-dotenv, pyarrow, psutil, numpy, idna, certifi, python-dateutil, elastic-transport, anyio, pandas, elasticsearch
+Successfully installed anyio-4.16.0 certifi-2026.11.20 elastic-transport-9.4.3 elasticsearch-9.5.1 idna-3.20 numpy-2.5.5 pandas-3.1.1 psutil-7.2.2 pyarrow-26.0.1 python-dateutil-4.0.0 python-dotenv-1.2.4 sniffio-1.3.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0
+(.venv) kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ python test_elasticsearch.py
+python: can't open file '/mnt/c/Users/N7N0L/Documents/BIG DATA/test_elasticsearch.py': [Errno 2] No such file or directory
+(.venv) kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DA
+(.venv) kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ cp ~/elasticsearch-config/http_ca.crt \
+"/mnt/c/Users/N7N0L/Documents/BIG DATA/database/Elasticsearch/http_ca.crt"
+(.venv) kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ 
+
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+-X DELETE "https://localhost:9200/tj_stop_times_clean"
+Enter host password for user 'elastic':
+{"acknowledged":true}kipli@Jay:/mnt/c/Users/N7N0Lcurl --cacert ~/elasticsearch-config/http_ca.crt \-config/http_ca.crt \
+-u elastic \
+-X DELETE "https://localhost:9200/tj_stop_times_clean"
+Enter host password for user 'elastic':
+{"error":{"root_cause":[{"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"}],"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"},"status":404}kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elacurl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+-X DELETE "https://localhost:9200/tj_stop_times_clean"
+Enter host password for user 'elastic':
+{"error":{"root_cause":[{"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"}],"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"},"status":404}kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elacurl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+"https://localhost:9200/_cat/indices/tj_stop_times_clean?v"
+Enter host password for user 'elastic':
+{"error":{"root_cause":[{"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"}],"type":"index_not_found_exception","reason":"no such index [tj_stop_times_clean]","resource.type":"index_or_alias","resource.id":"tj_stop_times_clean","index_uuid":"_na_","index":"tj_stop_times_clean"},"status":404}kipli@Jay:/mnt/c/Users/N7N0L/Docum
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+"https://localhost:9200/tj_shapes_clean,tj_shapes_10x,tj_shapes_100x/_count?pretty"
+Enter host password for user 'elastic':
+{
+  "count" : 28094730,
+  "_shards" : {
+    "total" : 3,
+    "successful" : 3,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+"https://localhost:9200/tj_shapes_clean/_count?pretty"
+Enter host password for user 'elastic':
+{
+  "count" : 244302,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+"https://localhost:9200/tj_shapes_10x/_count?pretty"
+Enter host password for user 'elastic':
+{
+  "count" : 2443020,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+"https://localhost:9200/tj_shapes_100x/_count?pretty"
+Enter host password for user 'elastic':
+{
+  "count" : 25407408,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+-H "Content-Type: application/json" \
+-X POST "https://localhost:9200/tj_shapes_clean/_count?pretty" \
+-d '{
+  "query": {
+    "range": {
+      "shape_pt_lat": {
+        "lt": -6.2
+      }
+    }
+  }
+}'
+Enter host password for user 'elastic':
+{
+  "count" : 147599,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+-H "Content-Type: application/json" \
+-X POST "https://localhost:9200/tj_shapes_10x/_count?pretty" \
+-d '{
+  "query": {
+    "range": {
+      "shape_pt_lat": {
+        "lt": -6.2
+      }
+    }
+  }
+}'
+Enter host password for user 'elastic':
+{
+  "count" : 1475990,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ curl --cacert ~/elasticsearch-config/http_ca.crt \
+-u elastic \
+-H "Content-Type: application/json" \
+-X POST "https://localhost:9200/tj_shapes_100x/_count?pretty" \
+-d '{
+  "query": {
+    "range": {
+      "shape_pt_lat": {
+        "lt": -6.2
+      }
+    }
+  }
+}'
+Enter host password for user 'elastic':
+{
+  "count" : 15350296,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  }
+}
+kipli@Jay:/mnt/c/Users/N7N0L/Documents/BIG DATA$ 

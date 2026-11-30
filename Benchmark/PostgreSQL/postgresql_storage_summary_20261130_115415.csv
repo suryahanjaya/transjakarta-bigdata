@@ -1,0 +1,4 @@
+﻿dataset,schema,table_count,total_estimated_rows,total_live_rows_estimate,total_table_size_bytes,total_table_size_mb,total_table_size_readable,total_index_size_bytes,total_index_size_mb,total_index_size_readable,total_size_bytes,total_size_mb,total_size_gb,total_size_readable,status
+Clean,gtfs_clean,15,282524,0,19046400,18.164062,18.16 MB,16015360,15.273438,15.27 MB,35061760,33.4375,0.032653809,33.44 MB,FOUND
+10x,gtfs_10x,15,2731649,0,185819136,177.210938,177.21 MB,166100992,158.40625,158.41 MB,351920128,335.617188,0.32775116,335.62 MB,FOUND
+100x,gtfs_100x,15,28308883,0,1934163968,1844.5625,1.80 GB,1788682240,1705.820312,1.67 GB,3722846208,3550.382812,3.467170715,3.47 GB,FOUND

@@ -1,0 +1,670 @@
+{
+    "timestamp": "20261130_114255",
+    "system": "PostgreSQL",
+    "database": "transjakarta",
+    "warmup": 1,
+    "repetitions": 6,
+    "total_measurements": 54,
+    "validation_status": "ALL PASSED",
+    "raw_results": [
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 1,
+            "execution_seconds": 0.1446318,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 2,
+            "execution_seconds": 0.1548877,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 3,
+            "execution_seconds": 0.1443438,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 4,
+            "execution_seconds": 0.1440223,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 5,
+            "execution_seconds": 0.1426483,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "run": 6,
+            "execution_seconds": 0.1426274,
+            "returned_rows": 1,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 1,
+            "execution_seconds": 0.1436086,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 2,
+            "execution_seconds": 0.143932,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 3,
+            "execution_seconds": 0.1412157,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 4,
+            "execution_seconds": 0.1378337,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 5,
+            "execution_seconds": 0.1418419,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "run": 6,
+            "execution_seconds": 0.1421093,
+            "returned_rows": 1,
+            "result_total": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 1,
+            "execution_seconds": 0.2695659,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 2,
+            "execution_seconds": 0.2761844,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 3,
+            "execution_seconds": 0.2603472,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 4,
+            "execution_seconds": 0.2640282,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 5,
+            "execution_seconds": 0.2703815,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "run": 6,
+            "execution_seconds": 0.2603468,
+            "returned_rows": 694,
+            "result_total": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 1,
+            "execution_seconds": 0.2621313,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 2,
+            "execution_seconds": 0.2537178,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 3,
+            "execution_seconds": 0.2571292,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 4,
+            "execution_seconds": 0.2642682,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 5,
+            "execution_seconds": 0.2759194,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "run": 6,
+            "execution_seconds": 0.2580113,
+            "returned_rows": 1,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 1,
+            "execution_seconds": 0.2652461,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 2,
+            "execution_seconds": 0.2591567,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 3,
+            "execution_seconds": 0.2624916,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 4,
+            "execution_seconds": 0.2645957,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 5,
+            "execution_seconds": 0.2715053,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "run": 6,
+            "execution_seconds": 0.279431,
+            "returned_rows": 1,
+            "result_total": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 1,
+            "execution_seconds": 0.3261132,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 2,
+            "execution_seconds": 0.3315545,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 3,
+            "execution_seconds": 0.3270756,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 4,
+            "execution_seconds": 0.3251375,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 5,
+            "execution_seconds": 0.3256744,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "run": 6,
+            "execution_seconds": 0.3145693,
+            "returned_rows": 6940,
+            "result_total": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 1,
+            "execution_seconds": 0.6709213,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 2,
+            "execution_seconds": 0.6676739,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 3,
+            "execution_seconds": 0.6899765,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 4,
+            "execution_seconds": 0.6941264,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 5,
+            "execution_seconds": 0.678558,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "run": 6,
+            "execution_seconds": 0.6783084,
+            "returned_rows": 1,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 1,
+            "execution_seconds": 0.9854271,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 2,
+            "execution_seconds": 0.9652068,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 3,
+            "execution_seconds": 0.9987205,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 4,
+            "execution_seconds": 0.9769227,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 5,
+            "execution_seconds": 0.9847177,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "run": 6,
+            "execution_seconds": 0.9768667,
+            "returned_rows": 1,
+            "result_total": 15350296,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 1,
+            "execution_seconds": 2.0595455,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 2,
+            "execution_seconds": 2.0282844,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 3,
+            "execution_seconds": 2.0725777,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 4,
+            "execution_seconds": 2.0689238,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 5,
+            "execution_seconds": 2.1195416,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "run": 6,
+            "execution_seconds": 2.1275719,
+            "returned_rows": 72176,
+            "result_total": 25407408,
+            "status": "PASS"
+        }
+    ],
+    "summary": [
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "COUNT",
+            "repetitions": 6,
+            "result_total": 244302,
+            "mean_execution_seconds": 0.145526883,
+            "median_execution_seconds": 0.14418305,
+            "min_execution_seconds": 0.1426274,
+            "max_execution_seconds": 0.1548877,
+            "std_dev_seconds": 0.004664392,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "FILTER",
+            "repetitions": 6,
+            "result_total": 147599,
+            "mean_execution_seconds": 0.141756867,
+            "median_execution_seconds": 0.1419756,
+            "min_execution_seconds": 0.1378337,
+            "max_execution_seconds": 0.143932,
+            "std_dev_seconds": 0.002189779,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clean",
+            "schema": "gtfs_clean",
+            "operation": "AGGREGATION",
+            "repetitions": 6,
+            "result_total": 244302,
+            "mean_execution_seconds": 0.266809,
+            "median_execution_seconds": 0.26679705,
+            "min_execution_seconds": 0.2603468,
+            "max_execution_seconds": 0.2761844,
+            "std_dev_seconds": 0.006316789,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "COUNT",
+            "repetitions": 6,
+            "result_total": 2443020,
+            "mean_execution_seconds": 0.261862867,
+            "median_execution_seconds": 0.2600713,
+            "min_execution_seconds": 0.2537178,
+            "max_execution_seconds": 0.2759194,
+            "std_dev_seconds": 0.007836174,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "FILTER",
+            "repetitions": 6,
+            "result_total": 1475990,
+            "mean_execution_seconds": 0.267071067,
+            "median_execution_seconds": 0.2649209,
+            "min_execution_seconds": 0.2591567,
+            "max_execution_seconds": 0.279431,
+            "std_dev_seconds": 0.007286934,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "schema": "gtfs_10x",
+            "operation": "AGGREGATION",
+            "repetitions": 6,
+            "result_total": 2443020,
+            "mean_execution_seconds": 0.32502075,
+            "median_execution_seconds": 0.3258938,
+            "min_execution_seconds": 0.3145693,
+            "max_execution_seconds": 0.3315545,
+            "std_dev_seconds": 0.005617463,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "COUNT",
+            "repetitions": 6,
+            "result_total": 25407408,
+            "mean_execution_seconds": 0.679927417,
+            "median_execution_seconds": 0.6784332,
+            "min_execution_seconds": 0.6676739,
+            "max_execution_seconds": 0.6941264,
+            "std_dev_seconds": 0.010376421,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "FILTER",
+            "repetitions": 6,
+            "result_total": 15350296,
+            "mean_execution_seconds": 0.98131025,
+            "median_execution_seconds": 0.9808202,
+            "min_execution_seconds": 0.9652068,
+            "max_execution_seconds": 0.9987205,
+            "std_dev_seconds": 0.011224908,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "schema": "gtfs_100x",
+            "operation": "AGGREGATION",
+            "repetitions": 6,
+            "result_total": 25407408,
+            "mean_execution_seconds": 2.079407483,
+            "median_execution_seconds": 2.07075075,
+            "min_execution_seconds": 2.0282844,
+            "max_execution_seconds": 2.1275719,
+            "std_dev_seconds": 0.037670094,
+            "status": "PASS"
+        }
+    ]
+}

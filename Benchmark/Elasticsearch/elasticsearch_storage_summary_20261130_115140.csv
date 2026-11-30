@@ -1,0 +1,4 @@
+dataset,index_count,total_documents,total_primary_size_bytes,total_primary_size_mb,total_primary_size_gb,total_primary_size_readable,total_store_size_bytes,total_store_size_mb,total_store_size_gb,total_store_size_readable,status
+Clean,13,280954,20136374,19.203543,0.01875346,19.20 MB,20136374,19.203543,0.01875346,19.20 MB,FOUND
+10x,13,2723833,181856617,173.431985,0.169367173,173.43 MB,181856617,173.431985,0.169367173,173.43 MB,FOUND
+100x,13,28238347,1859181608,1773.053749,1.731497802,1.73 GB,1859181608,1773.053749,1.731497802,1.73 GB,FOUND

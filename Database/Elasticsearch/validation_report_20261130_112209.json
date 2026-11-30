@@ -1,0 +1,81 @@
+{
+    "timestamp": "20261130_112209",
+    "total_tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "final_status": "PASS",
+    "results": [
+        {
+            "dataset": "Clean",
+            "index": "tj_shapes_clean",
+            "validation": "DOCUMENT_COUNT",
+            "postgresql_result": 244302,
+            "elasticsearch_result": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "index": "tj_shapes_clean",
+            "validation": "COUNT",
+            "postgresql_result": 244302,
+            "elasticsearch_result": 244302,
+            "status": "PASS"
+        },
+        {
+            "dataset": "Clean",
+            "index": "tj_shapes_clean",
+            "validation": "FILTER",
+            "postgresql_result": 147599,
+            "elasticsearch_result": 147599,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "index": "tj_shapes_10x",
+            "validation": "DOCUMENT_COUNT",
+            "postgresql_result": 2443020,
+            "elasticsearch_result": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "index": "tj_shapes_10x",
+            "validation": "COUNT",
+            "postgresql_result": 2443020,
+            "elasticsearch_result": 2443020,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "index": "tj_shapes_10x",
+            "validation": "FILTER",
+            "postgresql_result": 1475990,
+            "elasticsearch_result": 1475990,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "index": "tj_shapes_100x",
+            "validation": "DOCUMENT_COUNT",
+            "postgresql_result": 25407408,
+            "elasticsearch_result": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "index": "tj_shapes_100x",
+            "validation": "COUNT",
+            "postgresql_result": 25407408,
+            "elasticsearch_result": 25407408,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "index": "tj_shapes_100x",
+            "validation": "FILTER",
+            "postgresql_result": 15350296,
+            "elasticsearch_result": 15350296,
+            "status": "PASS"
+        }
+    ]
+}

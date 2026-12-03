@@ -1,3 +1,0 @@
-dataset,format,directory_path,file_count,total_size_bytes,total_size_kb,total_size_mb,total_size_gb,total_size_readable,status
-Clean,CSV,hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv,13,9998424,9764.086,9.53524,0.009311758,9.54 MB,FOUND
-Clean,PARQUET,hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet,27,2819234,2753.158,2.688631,0.002625616,2.69 MB,FOUND

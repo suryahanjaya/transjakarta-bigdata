@@ -1,0 +1,7 @@
+dataset,format,directory_path,file_count,total_size_bytes,total_size_kb,total_size_mb,total_size_gb,total_size_readable,status
+Clean,CSV,hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv,13,9998424,9764.086,9.53524,0.009311758,9.54 MB,FOUND
+Clean,PARQUET,hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet,27,2819234,2753.158,2.688631,0.002625616,2.69 MB,FOUND
+10x,CSV,hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv,13,112111714,109484.096,106.918062,0.10441217,106.92 MB,FOUND
+10x,PARQUET,hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet,45,23469962,22919.885,22.3827,0.021858105,22.38 MB,FOUND
+100x,CSV,hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv,13,1202461686,1174278.99,1146.756826,1.119879713,1.12 GB,FOUND
+100x,PARQUET,hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet,57,151028849,147489.11,144.032334,0.140656576,144.03 MB,FOUND

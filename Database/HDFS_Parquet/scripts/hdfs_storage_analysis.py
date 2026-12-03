@@ -14,8 +14,8 @@ HDFS_ROOT = "hdfs://localhost:9000/user/suryahanjaya/transjakarta"
 
 DATASETS = {
     "Clean": "gtfs_clean",
-    "10x": "gtfs_10x",
-    "100x": "gtfs_100x",
+    "10x": "10x",
+    "100x": "100x",
 }
 
 # Each dataset is expected to contain:

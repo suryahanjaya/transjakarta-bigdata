@@ -1,0 +1,1805 @@
+{
+    "timestamp": "20261130_155047",
+    "system": "HDFS",
+    "hdfs_root": "hdfs://localhost:9000/user/suryahanjaya/transjakarta",
+    "datasets": {
+        "Clean": "gtfs_clean",
+        "10x": "10x",
+        "100x": "100x"
+    },
+    "formats": [
+        "csv",
+        "parquet"
+    ],
+    "measurement_unit": "bytes",
+    "raw_file_count": 168,
+    "summary": [
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv",
+            "file_count": 13,
+            "total_size_bytes": 9998424,
+            "total_size_kb": 9764.086,
+            "total_size_mb": 9.53524,
+            "total_size_gb": 0.009311758,
+            "total_size_readable": "9.54 MB",
+            "status": "FOUND"
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet",
+            "file_count": 27,
+            "total_size_bytes": 2819234,
+            "total_size_kb": 2753.158,
+            "total_size_mb": 2.688631,
+            "total_size_gb": 0.002625616,
+            "total_size_readable": "2.69 MB",
+            "status": "FOUND"
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv",
+            "file_count": 13,
+            "total_size_bytes": 112111714,
+            "total_size_kb": 109484.096,
+            "total_size_mb": 106.918062,
+            "total_size_gb": 0.10441217,
+            "total_size_readable": "106.92 MB",
+            "status": "FOUND"
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet",
+            "file_count": 45,
+            "total_size_bytes": 23469962,
+            "total_size_kb": 22919.885,
+            "total_size_mb": 22.3827,
+            "total_size_gb": 0.021858105,
+            "total_size_readable": "22.38 MB",
+            "status": "FOUND"
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv",
+            "file_count": 13,
+            "total_size_bytes": 1202461686,
+            "total_size_kb": 1174278.99,
+            "total_size_mb": 1146.756826,
+            "total_size_gb": 1.119879713,
+            "total_size_readable": "1.12 GB",
+            "status": "FOUND"
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "directory_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet",
+            "file_count": 57,
+            "total_size_bytes": 151028849,
+            "total_size_kb": 147489.11,
+            "total_size_mb": 144.032334,
+            "total_size_gb": 0.140656576,
+            "total_size_readable": "144.03 MB",
+            "status": "FOUND"
+        }
+    ],
+    "csv_vs_parquet_comparison": [
+        {
+            "dataset": "Clean",
+            "csv_size_bytes": 9998424,
+            "csv_size_mb": 9.53524,
+            "parquet_size_bytes": 2819234,
+            "parquet_size_mb": 2.688631,
+            "storage_reduction_percent": 71.803,
+            "parquet_to_csv_ratio": 0.281968,
+            "status": "PASS"
+        },
+        {
+            "dataset": "10x",
+            "csv_size_bytes": 112111714,
+            "csv_size_mb": 106.918062,
+            "parquet_size_bytes": 23469962,
+            "parquet_size_mb": 22.3827,
+            "storage_reduction_percent": 79.066,
+            "parquet_to_csv_ratio": 0.209344,
+            "status": "PASS"
+        },
+        {
+            "dataset": "100x",
+            "csv_size_bytes": 1202461686,
+            "csv_size_mb": 1146.756826,
+            "parquet_size_bytes": 151028849,
+            "parquet_size_mb": 144.032334,
+            "storage_reduction_percent": 87.44,
+            "parquet_to_csv_ratio": 0.1256,
+            "status": "PASS"
+        }
+    ],
+    "missing_paths": [],
+    "raw_files": [
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/agency.csv",
+            "file_name": "agency.csv",
+            "size_bytes": 229,
+            "size_kb": 0.224,
+            "size_mb": 0.000218,
+            "size_gb": 2.13e-07
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/calendar.csv",
+            "file_name": "calendar.csv",
+            "size_bytes": 335,
+            "size_kb": 0.327,
+            "size_mb": 0.000319,
+            "size_gb": 3.12e-07
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/fare_attributes.csv",
+            "file_name": "fare_attributes.csv",
+            "size_bytes": 274,
+            "size_kb": 0.268,
+            "size_mb": 0.000261,
+            "size_gb": 2.55e-07
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/fare_rules.csv",
+            "file_name": "fare_rules.csv",
+            "size_bytes": 2660,
+            "size_kb": 2.598,
+            "size_mb": 0.002537,
+            "size_gb": 2.477e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/frequencies.csv",
+            "file_name": "frequencies.csv",
+            "size_bytes": 24625,
+            "size_kb": 24.048,
+            "size_mb": 0.023484,
+            "size_gb": 2.2934e-05
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/routes.csv",
+            "file_name": "routes.csv",
+            "size_bytes": 20106,
+            "size_kb": 19.635,
+            "size_mb": 0.019175,
+            "size_gb": 1.8725e-05
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/shapes.csv",
+            "file_name": "shapes.csv",
+            "size_bytes": 7641633,
+            "size_kb": 7462.532,
+            "size_mb": 7.287629,
+            "size_gb": 0.007116825
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/stop_times.csv",
+            "file_name": "stop_times.csv",
+            "size_bytes": 1687157,
+            "size_kb": 1647.614,
+            "size_mb": 1.608998,
+            "size_gb": 0.001571287
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/stops.csv",
+            "file_name": "stops.csv",
+            "size_bytes": 541809,
+            "size_kb": 529.11,
+            "size_mb": 0.516709,
+            "size_gb": 0.000504599
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/ticketing_deep_links.csv",
+            "file_name": "ticketing_deep_links.csv",
+            "size_bytes": 166,
+            "size_kb": 0.162,
+            "size_mb": 0.000158,
+            "size_gb": 1.55e-07
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/ticketing_identifiers.csv",
+            "file_name": "ticketing_identifiers.csv",
+            "size_bytes": 20461,
+            "size_kb": 19.981,
+            "size_mb": 0.019513,
+            "size_gb": 1.9056e-05
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/transfers.csv",
+            "file_name": "transfers.csv",
+            "size_bytes": 325,
+            "size_kb": 0.317,
+            "size_mb": 0.00031,
+            "size_gb": 3.03e-07
+        },
+        {
+            "dataset": "Clean",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/csv/trips.csv",
+            "file_name": "trips.csv",
+            "size_bytes": 58644,
+            "size_kb": 57.27,
+            "size_mb": 0.055927,
+            "size_gb": 5.4616e-05
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/agency/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/agency/part-00000-93523f0b-99da-43aa-bbc9-5edf92db5a90-c000.snappy.parquet",
+            "file_name": "part-00000-93523f0b-99da-43aa-bbc9-5edf92db5a90-c000.snappy.parquet",
+            "size_bytes": 2813,
+            "size_kb": 2.747,
+            "size_mb": 0.002683,
+            "size_gb": 2.62e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/calendar/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/calendar/part-00000-6c8c020c-1b2e-46f0-830c-f025be8927c7-c000.snappy.parquet",
+            "file_name": "part-00000-6c8c020c-1b2e-46f0-830c-f025be8927c7-c000.snappy.parquet",
+            "size_bytes": 2962,
+            "size_kb": 2.893,
+            "size_mb": 0.002825,
+            "size_gb": 2.759e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/fare_attributes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/fare_attributes/part-00000-76830eff-c71d-4bd0-b6c1-86169268f32a-c000.snappy.parquet",
+            "file_name": "part-00000-76830eff-c71d-4bd0-b6c1-86169268f32a-c000.snappy.parquet",
+            "size_bytes": 2157,
+            "size_kb": 2.106,
+            "size_mb": 0.002057,
+            "size_gb": 2.009e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/fare_rules/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/fare_rules/part-00000-9235a936-5af4-49cd-bd2a-b86b5d6ae5f7-c000.snappy.parquet",
+            "file_name": "part-00000-9235a936-5af4-49cd-bd2a-b86b5d6ae5f7-c000.snappy.parquet",
+            "size_bytes": 2451,
+            "size_kb": 2.394,
+            "size_mb": 0.002337,
+            "size_gb": 2.283e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/frequencies/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/frequencies/part-00000-a85978ca-d40b-402c-b6eb-3409c3cd0f10-c000.snappy.parquet",
+            "file_name": "part-00000-a85978ca-d40b-402c-b6eb-3409c3cd0f10-c000.snappy.parquet",
+            "size_bytes": 7610,
+            "size_kb": 7.432,
+            "size_mb": 0.007257,
+            "size_gb": 7.087e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/routes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/routes/part-00000-2b575970-5fe1-4d32-88e0-05361939dac1-c000.snappy.parquet",
+            "file_name": "part-00000-2b575970-5fe1-4d32-88e0-05361939dac1-c000.snappy.parquet",
+            "size_bytes": 9935,
+            "size_kb": 9.702,
+            "size_mb": 0.009475,
+            "size_gb": 9.253e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/shapes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/shapes/part-00000-2b0d90c6-bd96-4e44-bf04-f84504ec70b2-c000.snappy.parquet",
+            "file_name": "part-00000-2b0d90c6-bd96-4e44-bf04-f84504ec70b2-c000.snappy.parquet",
+            "size_bytes": 1177112,
+            "size_kb": 1149.523,
+            "size_mb": 1.122581,
+            "size_gb": 0.001096271
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/shapes/part-00001-2b0d90c6-bd96-4e44-bf04-f84504ec70b2-c000.snappy.parquet",
+            "file_name": "part-00001-2b0d90c6-bd96-4e44-bf04-f84504ec70b2-c000.snappy.parquet",
+            "size_bytes": 998541,
+            "size_kb": 975.138,
+            "size_mb": 0.952283,
+            "size_gb": 0.000929964
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/stop_times/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/stop_times/part-00000-68ae33d0-cc1e-46f1-bcba-8672c58db8cf-c000.snappy.parquet",
+            "file_name": "part-00000-68ae33d0-cc1e-46f1-bcba-8672c58db8cf-c000.snappy.parquet",
+            "size_bytes": 313723,
+            "size_kb": 306.37,
+            "size_mb": 0.29919,
+            "size_gb": 0.000292177
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/stops/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/stops/part-00000-c2475e1b-f01a-4f43-99de-54fa2db86113-c000.snappy.parquet",
+            "file_name": "part-00000-c2475e1b-f01a-4f43-99de-54fa2db86113-c000.snappy.parquet",
+            "size_bytes": 260921,
+            "size_kb": 254.806,
+            "size_mb": 0.248834,
+            "size_gb": 0.000243002
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/ticketing_deep_links/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/ticketing_deep_links/part-00000-02b8ab16-0253-4edb-a22a-c294c276c938-c000.snappy.parquet",
+            "file_name": "part-00000-02b8ab16-0253-4edb-a22a-c294c276c938-c000.snappy.parquet",
+            "size_bytes": 1813,
+            "size_kb": 1.771,
+            "size_mb": 0.001729,
+            "size_gb": 1.688e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/ticketing_identifiers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/ticketing_identifiers/part-00000-69f96c50-f636-4355-b7c9-1dee7893e748-c000.snappy.parquet",
+            "file_name": "part-00000-69f96c50-f636-4355-b7c9-1dee7893e748-c000.snappy.parquet",
+            "size_bytes": 7079,
+            "size_kb": 6.913,
+            "size_mb": 0.006751,
+            "size_gb": 6.593e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/transfers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/transfers/part-00000-6f145970-f372-4513-b629-5451a2810011-c000.snappy.parquet",
+            "file_name": "part-00000-6f145970-f372-4513-b629-5451a2810011-c000.snappy.parquet",
+            "size_bytes": 1434,
+            "size_kb": 1.4,
+            "size_mb": 0.001368,
+            "size_gb": 1.336e-06
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/trips/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "Clean",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/gtfs_clean/parquet/trips/part-00000-0b38afb3-f572-41d9-95d9-b613dd0806ec-c000.snappy.parquet",
+            "file_name": "part-00000-0b38afb3-f572-41d9-95d9-b613dd0806ec-c000.snappy.parquet",
+            "size_bytes": 30683,
+            "size_kb": 29.964,
+            "size_mb": 0.029262,
+            "size_gb": 2.8576e-05
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/agency.csv",
+            "file_name": "agency.csv",
+            "size_bytes": 229,
+            "size_kb": 0.224,
+            "size_mb": 0.000218,
+            "size_gb": 2.13e-07
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/calendar.csv",
+            "file_name": "calendar.csv",
+            "size_bytes": 335,
+            "size_kb": 0.327,
+            "size_mb": 0.000319,
+            "size_gb": 3.12e-07
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/fare_attributes.csv",
+            "file_name": "fare_attributes.csv",
+            "size_bytes": 274,
+            "size_kb": 0.268,
+            "size_mb": 0.000261,
+            "size_gb": 2.55e-07
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/fare_rules.csv",
+            "file_name": "fare_rules.csv",
+            "size_bytes": 2660,
+            "size_kb": 2.598,
+            "size_mb": 0.002537,
+            "size_gb": 2.477e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/frequencies.csv",
+            "file_name": "frequencies.csv",
+            "size_bytes": 293552,
+            "size_kb": 286.672,
+            "size_mb": 0.279953,
+            "size_gb": 0.000273392
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/routes.csv",
+            "file_name": "routes.csv",
+            "size_bytes": 20106,
+            "size_kb": 19.635,
+            "size_mb": 0.019175,
+            "size_gb": 1.8725e-05
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/shapes.csv",
+            "file_name": "shapes.csv",
+            "size_bytes": 92050972,
+            "size_kb": 89893.527,
+            "size_mb": 87.786648,
+            "size_gb": 0.085729148
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/stop_times.csv",
+            "file_name": "stop_times.csv",
+            "size_bytes": 18513944,
+            "size_kb": 18080.023,
+            "size_mb": 17.656273,
+            "size_gb": 0.017242454
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/stops.csv",
+            "file_name": "stops.csv",
+            "size_bytes": 541809,
+            "size_kb": 529.11,
+            "size_mb": 0.516709,
+            "size_gb": 0.000504599
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/ticketing_deep_links.csv",
+            "file_name": "ticketing_deep_links.csv",
+            "size_bytes": 166,
+            "size_kb": 0.162,
+            "size_mb": 0.000158,
+            "size_gb": 1.55e-07
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/ticketing_identifiers.csv",
+            "file_name": "ticketing_identifiers.csv",
+            "size_bytes": 20461,
+            "size_kb": 19.981,
+            "size_mb": 0.019513,
+            "size_gb": 1.9056e-05
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/transfers.csv",
+            "file_name": "transfers.csv",
+            "size_bytes": 325,
+            "size_kb": 0.317,
+            "size_mb": 0.00031,
+            "size_gb": 3.03e-07
+        },
+        {
+            "dataset": "10x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/csv/trips.csv",
+            "file_name": "trips.csv",
+            "size_bytes": 666881,
+            "size_kb": 651.251,
+            "size_mb": 0.635987,
+            "size_gb": 0.000621081
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/agency/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/agency/part-00000-facce6b3-2324-4945-9d6c-29110d81ec13-c000.snappy.parquet",
+            "file_name": "part-00000-facce6b3-2324-4945-9d6c-29110d81ec13-c000.snappy.parquet",
+            "size_bytes": 2813,
+            "size_kb": 2.747,
+            "size_mb": 0.002683,
+            "size_gb": 2.62e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/calendar/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/calendar/part-00000-347eda27-f3fc-406b-bf6d-fc93166b66cf-c000.snappy.parquet",
+            "file_name": "part-00000-347eda27-f3fc-406b-bf6d-fc93166b66cf-c000.snappy.parquet",
+            "size_bytes": 2962,
+            "size_kb": 2.893,
+            "size_mb": 0.002825,
+            "size_gb": 2.759e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/fare_attributes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/fare_attributes/part-00000-925ead62-17d5-42fd-a8f1-03619e5502a6-c000.snappy.parquet",
+            "file_name": "part-00000-925ead62-17d5-42fd-a8f1-03619e5502a6-c000.snappy.parquet",
+            "size_bytes": 2157,
+            "size_kb": 2.106,
+            "size_mb": 0.002057,
+            "size_gb": 2.009e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/fare_rules/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/fare_rules/part-00000-43b0fc45-ff6d-4d7f-8213-f549c78a3512-c000.snappy.parquet",
+            "file_name": "part-00000-43b0fc45-ff6d-4d7f-8213-f549c78a3512-c000.snappy.parquet",
+            "size_bytes": 2451,
+            "size_kb": 2.394,
+            "size_mb": 0.002337,
+            "size_gb": 2.283e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/frequencies/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/frequencies/part-00000-6b5734b4-19d7-46c7-8f73-0ab9bc2c8533-c000.snappy.parquet",
+            "file_name": "part-00000-6b5734b4-19d7-46c7-8f73-0ab9bc2c8533-c000.snappy.parquet",
+            "size_bytes": 45288,
+            "size_kb": 44.227,
+            "size_mb": 0.04319,
+            "size_gb": 4.2178e-05
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/routes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/routes/part-00000-85a9a086-8801-456e-b0d7-49582988bdae-c000.snappy.parquet",
+            "file_name": "part-00000-85a9a086-8801-456e-b0d7-49582988bdae-c000.snappy.parquet",
+            "size_bytes": 9935,
+            "size_kb": 9.702,
+            "size_mb": 0.009475,
+            "size_gb": 9.253e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00000-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00000-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1524739,
+            "size_kb": 1489.003,
+            "size_mb": 1.454104,
+            "size_gb": 0.001420024
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00001-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00001-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1383915,
+            "size_kb": 1351.479,
+            "size_mb": 1.319804,
+            "size_gb": 0.001288871
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00002-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00002-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1304317,
+            "size_kb": 1273.747,
+            "size_mb": 1.243894,
+            "size_gb": 0.00121474
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00003-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00003-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1344801,
+            "size_kb": 1313.282,
+            "size_mb": 1.282502,
+            "size_gb": 0.001252444
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00004-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00004-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1348373,
+            "size_kb": 1316.771,
+            "size_mb": 1.285909,
+            "size_gb": 0.00125577
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00005-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00005-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1319159,
+            "size_kb": 1288.241,
+            "size_mb": 1.258048,
+            "size_gb": 0.001228563
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00006-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00006-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1348002,
+            "size_kb": 1316.408,
+            "size_mb": 1.285555,
+            "size_gb": 0.001255425
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00007-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00007-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1347427,
+            "size_kb": 1315.847,
+            "size_mb": 1.285007,
+            "size_gb": 0.001254889
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00008-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00008-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1327694,
+            "size_kb": 1296.576,
+            "size_mb": 1.266188,
+            "size_gb": 0.001236511
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00009-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00009-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1341905,
+            "size_kb": 1310.454,
+            "size_mb": 1.27974,
+            "size_gb": 0.001249746
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00010-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00010-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1352552,
+            "size_kb": 1320.852,
+            "size_mb": 1.289894,
+            "size_gb": 0.001259662
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00011-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00011-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1312332,
+            "size_kb": 1281.574,
+            "size_mb": 1.251537,
+            "size_gb": 0.001222204
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00012-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00012-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1308619,
+            "size_kb": 1277.948,
+            "size_mb": 1.247996,
+            "size_gb": 0.001218746
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00013-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00013-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1320387,
+            "size_kb": 1289.44,
+            "size_mb": 1.259219,
+            "size_gb": 0.001229706
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00014-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00014-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 1318283,
+            "size_kb": 1287.386,
+            "size_mb": 1.257213,
+            "size_gb": 0.001227747
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/shapes/part-00015-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "file_name": "part-00015-54736f71-3cb4-4ee8-b373-cd626d2360f5-c000.snappy.parquet",
+            "size_bytes": 501159,
+            "size_kb": 489.413,
+            "size_mb": 0.477942,
+            "size_gb": 0.000466741
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/part-00000-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "file_name": "part-00000-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "size_bytes": 518011,
+            "size_kb": 505.87,
+            "size_mb": 0.494014,
+            "size_gb": 0.000482435
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/part-00001-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "file_name": "part-00001-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "size_bytes": 502270,
+            "size_kb": 490.498,
+            "size_mb": 0.479002,
+            "size_gb": 0.000467775
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/part-00002-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "file_name": "part-00002-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "size_bytes": 500120,
+            "size_kb": 488.398,
+            "size_mb": 0.476952,
+            "size_gb": 0.000465773
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/part-00003-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "file_name": "part-00003-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "size_bytes": 503624,
+            "size_kb": 491.82,
+            "size_mb": 0.480293,
+            "size_gb": 0.000469036
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stop_times/part-00004-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "file_name": "part-00004-438b4426-47a2-4389-bcd9-70682fd27519-c000.snappy.parquet",
+            "size_bytes": 297137,
+            "size_kb": 290.173,
+            "size_mb": 0.283372,
+            "size_gb": 0.00027673
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stops/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/stops/part-00000-0c6bfbb6-2831-4c2c-9bc1-32ed157f5192-c000.snappy.parquet",
+            "file_name": "part-00000-0c6bfbb6-2831-4c2c-9bc1-32ed157f5192-c000.snappy.parquet",
+            "size_bytes": 260921,
+            "size_kb": 254.806,
+            "size_mb": 0.248834,
+            "size_gb": 0.000243002
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/ticketing_deep_links/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/ticketing_deep_links/part-00000-af63d2b7-8063-4c92-bb38-006a55a055d7-c000.snappy.parquet",
+            "file_name": "part-00000-af63d2b7-8063-4c92-bb38-006a55a055d7-c000.snappy.parquet",
+            "size_bytes": 1813,
+            "size_kb": 1.771,
+            "size_mb": 0.001729,
+            "size_gb": 1.688e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/ticketing_identifiers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/ticketing_identifiers/part-00000-ddb58155-04fa-448e-8530-9c56dce5a985-c000.snappy.parquet",
+            "file_name": "part-00000-ddb58155-04fa-448e-8530-9c56dce5a985-c000.snappy.parquet",
+            "size_bytes": 7079,
+            "size_kb": 6.913,
+            "size_mb": 0.006751,
+            "size_gb": 6.593e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/transfers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/transfers/part-00000-8c0e7dc1-35b3-4043-95e7-931f5c0ea771-c000.snappy.parquet",
+            "file_name": "part-00000-8c0e7dc1-35b3-4043-95e7-931f5c0ea771-c000.snappy.parquet",
+            "size_bytes": 1434,
+            "size_kb": 1.4,
+            "size_mb": 0.001368,
+            "size_gb": 1.336e-06
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/trips/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "10x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/10x/parquet/trips/part-00000-aff7b1c9-e22b-4df0-aba9-d1565e50737f-c000.snappy.parquet",
+            "file_name": "part-00000-aff7b1c9-e22b-4df0-aba9-d1565e50737f-c000.snappy.parquet",
+            "size_bytes": 108283,
+            "size_kb": 105.745,
+            "size_mb": 0.103267,
+            "size_gb": 0.000100846
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/agency.csv",
+            "file_name": "agency.csv",
+            "size_bytes": 229,
+            "size_kb": 0.224,
+            "size_mb": 0.000218,
+            "size_gb": 2.13e-07
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/calendar.csv",
+            "file_name": "calendar.csv",
+            "size_bytes": 335,
+            "size_kb": 0.327,
+            "size_mb": 0.000319,
+            "size_gb": 3.12e-07
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/fare_attributes.csv",
+            "file_name": "fare_attributes.csv",
+            "size_bytes": 274,
+            "size_kb": 0.268,
+            "size_mb": 0.000261,
+            "size_gb": 2.55e-07
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/fare_rules.csv",
+            "file_name": "fare_rules.csv",
+            "size_bytes": 2660,
+            "size_kb": 2.598,
+            "size_mb": 0.002537,
+            "size_gb": 2.477e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/frequencies.csv",
+            "file_name": "frequencies.csv",
+            "size_bytes": 3167770,
+            "size_kb": 3093.525,
+            "size_mb": 3.021021,
+            "size_gb": 0.002950216
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/routes.csv",
+            "file_name": "routes.csv",
+            "size_bytes": 20106,
+            "size_kb": 19.635,
+            "size_mb": 0.019175,
+            "size_gb": 1.8725e-05
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/shapes.csv",
+            "file_name": "shapes.csv",
+            "size_bytes": 995049642,
+            "size_kb": 971728.166,
+            "size_mb": 948.953287,
+            "size_gb": 0.926712194
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/stop_times.csv",
+            "file_name": "stop_times.csv",
+            "size_bytes": 196509534,
+            "size_kb": 191903.842,
+            "size_mb": 187.406096,
+            "size_gb": 0.183013765
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/stops.csv",
+            "file_name": "stops.csv",
+            "size_bytes": 541809,
+            "size_kb": 529.11,
+            "size_mb": 0.516709,
+            "size_gb": 0.000504599
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/ticketing_deep_links.csv",
+            "file_name": "ticketing_deep_links.csv",
+            "size_bytes": 166,
+            "size_kb": 0.162,
+            "size_mb": 0.000158,
+            "size_gb": 1.55e-07
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/ticketing_identifiers.csv",
+            "file_name": "ticketing_identifiers.csv",
+            "size_bytes": 20461,
+            "size_kb": 19.981,
+            "size_mb": 0.019513,
+            "size_gb": 1.9056e-05
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/transfers.csv",
+            "file_name": "transfers.csv",
+            "size_bytes": 325,
+            "size_kb": 0.317,
+            "size_mb": 0.00031,
+            "size_gb": 3.03e-07
+        },
+        {
+            "dataset": "100x",
+            "format": "CSV",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/csv/trips.csv",
+            "file_name": "trips.csv",
+            "size_bytes": 7148375,
+            "size_kb": 6980.835,
+            "size_mb": 6.817222,
+            "size_gb": 0.006657443
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/agency/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/agency/part-00000-eba29722-4cff-4f27-9d79-ed1bfd6724f2-c000.snappy.parquet",
+            "file_name": "part-00000-eba29722-4cff-4f27-9d79-ed1bfd6724f2-c000.snappy.parquet",
+            "size_bytes": 2813,
+            "size_kb": 2.747,
+            "size_mb": 0.002683,
+            "size_gb": 2.62e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/calendar/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/calendar/part-00000-d7c775f7-530d-4181-bcb1-ceed378ef93c-c000.snappy.parquet",
+            "file_name": "part-00000-d7c775f7-530d-4181-bcb1-ceed378ef93c-c000.snappy.parquet",
+            "size_bytes": 2962,
+            "size_kb": 2.893,
+            "size_mb": 0.002825,
+            "size_gb": 2.759e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/fare_attributes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/fare_attributes/part-00000-8cc79561-e700-4870-bd2d-b3e4e656be9f-c000.snappy.parquet",
+            "file_name": "part-00000-8cc79561-e700-4870-bd2d-b3e4e656be9f-c000.snappy.parquet",
+            "size_bytes": 2157,
+            "size_kb": 2.106,
+            "size_mb": 0.002057,
+            "size_gb": 2.009e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/fare_rules/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/fare_rules/part-00000-158b158d-9f65-42b1-b907-d0a9c90cffaa-c000.snappy.parquet",
+            "file_name": "part-00000-158b158d-9f65-42b1-b907-d0a9c90cffaa-c000.snappy.parquet",
+            "size_bytes": 2451,
+            "size_kb": 2.394,
+            "size_mb": 0.002337,
+            "size_gb": 2.283e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/frequencies/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/frequencies/part-00000-5b62c9a4-d8f1-4c81-ade4-f66cb3848f66-c000.snappy.parquet",
+            "file_name": "part-00000-5b62c9a4-d8f1-4c81-ade4-f66cb3848f66-c000.snappy.parquet",
+            "size_bytes": 451993,
+            "size_kb": 441.399,
+            "size_mb": 0.431054,
+            "size_gb": 0.000420951
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/routes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/routes/part-00000-11718932-493f-4cbe-ab9b-5144cc4eb420-c000.snappy.parquet",
+            "file_name": "part-00000-11718932-493f-4cbe-ab9b-5144cc4eb420-c000.snappy.parquet",
+            "size_bytes": 9935,
+            "size_kb": 9.702,
+            "size_mb": 0.009475,
+            "size_gb": 9.253e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00000-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00000-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8549577,
+            "size_kb": 8349.196,
+            "size_mb": 8.153512,
+            "size_gb": 0.007962414
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00001-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00001-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8260274,
+            "size_kb": 8066.674,
+            "size_mb": 7.877611,
+            "size_gb": 0.00769298
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00002-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00002-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8241069,
+            "size_kb": 8047.919,
+            "size_mb": 7.859296,
+            "size_gb": 0.007675094
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00003-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00003-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8165897,
+            "size_kb": 7974.509,
+            "size_mb": 7.787606,
+            "size_gb": 0.007605084
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00004-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00004-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8201888,
+            "size_kb": 8009.656,
+            "size_mb": 7.82193,
+            "size_gb": 0.007638603
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00005-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00005-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8132477,
+            "size_kb": 7941.872,
+            "size_mb": 7.755734,
+            "size_gb": 0.007573959
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00006-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00006-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8240703,
+            "size_kb": 8047.562,
+            "size_mb": 7.858947,
+            "size_gb": 0.007674753
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00007-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00007-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8163724,
+            "size_kb": 7972.387,
+            "size_mb": 7.785534,
+            "size_gb": 0.00760306
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00008-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00008-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8212457,
+            "size_kb": 8019.978,
+            "size_mb": 7.832009,
+            "size_gb": 0.007648447
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00009-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00009-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8169619,
+            "size_kb": 7978.144,
+            "size_mb": 7.791156,
+            "size_gb": 0.007608551
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00010-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00010-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8247823,
+            "size_kb": 8054.515,
+            "size_mb": 7.865737,
+            "size_gb": 0.007681384
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00011-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00011-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8144351,
+            "size_kb": 7953.468,
+            "size_mb": 7.767058,
+            "size_gb": 0.007585018
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00012-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00012-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8257177,
+            "size_kb": 8063.649,
+            "size_mb": 7.874658,
+            "size_gb": 0.007690095
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00013-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00013-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8164088,
+            "size_kb": 7972.742,
+            "size_mb": 7.785881,
+            "size_gb": 0.007603399
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00014-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00014-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 8249497,
+            "size_kb": 8056.149,
+            "size_mb": 7.867333,
+            "size_gb": 0.007682943
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/shapes/part-00015-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "file_name": "part-00015-2b97c96b-ac87-4dec-b0ea-c8cce78bd107-c000.snappy.parquet",
+            "size_bytes": 7577786,
+            "size_kb": 7400.182,
+            "size_mb": 7.22674,
+            "size_gb": 0.007057363
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00000-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00000-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1192038,
+            "size_kb": 1164.1,
+            "size_mb": 1.136816,
+            "size_gb": 0.001110172
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00001-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00001-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1175934,
+            "size_kb": 1148.373,
+            "size_mb": 1.121458,
+            "size_gb": 0.001095174
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00002-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00002-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1164381,
+            "size_kb": 1137.091,
+            "size_mb": 1.11044,
+            "size_gb": 0.001084414
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00003-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00003-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1166812,
+            "size_kb": 1139.465,
+            "size_mb": 1.112759,
+            "size_gb": 0.001086678
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00004-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00004-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1168236,
+            "size_kb": 1140.855,
+            "size_mb": 1.114117,
+            "size_gb": 0.001088005
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00005-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00005-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1163797,
+            "size_kb": 1136.521,
+            "size_mb": 1.109883,
+            "size_gb": 0.00108387
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00006-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00006-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1168644,
+            "size_kb": 1141.254,
+            "size_mb": 1.114506,
+            "size_gb": 0.001088385
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00007-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00007-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1167253,
+            "size_kb": 1139.896,
+            "size_mb": 1.113179,
+            "size_gb": 0.001087089
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00008-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00008-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1163219,
+            "size_kb": 1135.956,
+            "size_mb": 1.109332,
+            "size_gb": 0.001083332
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00009-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00009-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1171364,
+            "size_kb": 1143.91,
+            "size_mb": 1.1171,
+            "size_gb": 0.001090918
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00010-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00010-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1164347,
+            "size_kb": 1137.058,
+            "size_mb": 1.110408,
+            "size_gb": 0.001084383
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00011-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00011-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1166003,
+            "size_kb": 1138.675,
+            "size_mb": 1.111987,
+            "size_gb": 0.001085925
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00012-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00012-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1169123,
+            "size_kb": 1141.722,
+            "size_mb": 1.114963,
+            "size_gb": 0.001088831
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00013-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00013-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1164106,
+            "size_kb": 1136.822,
+            "size_mb": 1.110178,
+            "size_gb": 0.001084158
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00014-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00014-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 1167726,
+            "size_kb": 1140.357,
+            "size_mb": 1.11363,
+            "size_gb": 0.00108753
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stop_times/part-00015-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "file_name": "part-00015-9ed5cb34-7f3a-483c-a8ac-4eed278f70c6-c000.snappy.parquet",
+            "size_bytes": 820229,
+            "size_kb": 801.005,
+            "size_mb": 0.782231,
+            "size_gb": 0.000763898
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stops/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/stops/part-00000-4b2420d2-452d-443c-91af-d8cb80a25cf0-c000.snappy.parquet",
+            "file_name": "part-00000-4b2420d2-452d-443c-91af-d8cb80a25cf0-c000.snappy.parquet",
+            "size_bytes": 260921,
+            "size_kb": 254.806,
+            "size_mb": 0.248834,
+            "size_gb": 0.000243002
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/ticketing_deep_links/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/ticketing_deep_links/part-00000-9aea78fd-832e-4a1b-a0e9-f20bb978ef34-c000.snappy.parquet",
+            "file_name": "part-00000-9aea78fd-832e-4a1b-a0e9-f20bb978ef34-c000.snappy.parquet",
+            "size_bytes": 1813,
+            "size_kb": 1.771,
+            "size_mb": 0.001729,
+            "size_gb": 1.688e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/ticketing_identifiers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/ticketing_identifiers/part-00000-87c3a79a-c990-4a07-9926-4903134ec9a4-c000.snappy.parquet",
+            "file_name": "part-00000-87c3a79a-c990-4a07-9926-4903134ec9a4-c000.snappy.parquet",
+            "size_bytes": 7079,
+            "size_kb": 6.913,
+            "size_mb": 0.006751,
+            "size_gb": 6.593e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/transfers/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/transfers/part-00000-2ace428c-3311-411d-ae5d-755ca2dfa6b4-c000.snappy.parquet",
+            "file_name": "part-00000-2ace428c-3311-411d-ae5d-755ca2dfa6b4-c000.snappy.parquet",
+            "size_bytes": 1434,
+            "size_kb": 1.4,
+            "size_mb": 0.001368,
+            "size_gb": 1.336e-06
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/trips/_SUCCESS",
+            "file_name": "_SUCCESS",
+            "size_bytes": 0,
+            "size_kb": 0.0,
+            "size_mb": 0.0,
+            "size_gb": 0.0
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/trips/part-00000-04a6f99c-76e7-4c78-ae38-118e0e1a37a2-c000.snappy.parquet",
+            "file_name": "part-00000-04a6f99c-76e7-4c78-ae38-118e0e1a37a2-c000.snappy.parquet",
+            "size_bytes": 556862,
+            "size_kb": 543.811,
+            "size_mb": 0.531065,
+            "size_gb": 0.000518618
+        },
+        {
+            "dataset": "100x",
+            "format": "PARQUET",
+            "file_path": "hdfs://localhost:9000/user/suryahanjaya/transjakarta/100x/parquet/trips/part-00001-04a6f99c-76e7-4c78-ae38-118e0e1a37a2-c000.snappy.parquet",
+            "file_name": "part-00001-04a6f99c-76e7-4c78-ae38-118e0e1a37a2-c000.snappy.parquet",
+            "size_bytes": 396810,
+            "size_kb": 387.51,
+            "size_mb": 0.378428,
+            "size_gb": 0.000369558
+        }
+    ]
+}
